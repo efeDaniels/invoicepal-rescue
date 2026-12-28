@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: making an AI-built invoicing app ready for customers</title>
+<meta name="description" content="An AI built an invoicing app in one pass. An audit found 28 problems; 19 are fixed, including all 5 serious ones. Every number on this page links to its evidence.">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case study</a>
+
+<div class="wide top">
+  <span class="kicker">Case study · AI app rescue</span>
+  <button class="theme" type="button">Dark mode</button>
+</div>
+
+<main id="main">
+<div class="wrap">
+
+  <p class="draft"><strong>Draft, not published.</strong> Nothing is online yet. Links to the code will work once the repository is public, and the dotted items (live app, demo login, contact) are filled in at publish.</p>
+
+  <h1>An AI built this invoicing app in one go. Here is what it took to make it safe for paying customers.</h1>
+
+  <p class="lead">The app kept every customer's data separate, which is the part AI-built apps usually get wrong. It still had 28 problems, 5 of them serious: invoices a cent short, sent invoices that changed currency, no way back in after a forgotten password, no backups and no tests. 19 of the 28 are now fixed, including all 5 serious ones.</p>
+
+  <p class="byline">Audited, repaired and re-tested on 28 December 2026 · <span class="pending">your name</span></p>
+</div>
+
+<div class="wide">
+  <ul class="stats">
+    <li><b>28</b><span>problems found, each with evidence</span></li>
+    <li><b>19</b><span>fixed. 7 more partly fixed, 2 not fixed</span></li>
+    <li><b>5 of 5</b><span>serious problems fixed</span></li>
+    <li><b>0 → 62</b><span>automated tests, all passing</span></li>
+  </ul>
+</div>
+
+<div class="wrap">
+
+  <section id="origin">
+    <p class="eyebrow">Where the app came from</p>
+    <h2>The starting app was made for this case study</h2>
+    <p>InvoicePal is not a client's product. I had an AI model (Claude, <code>claude-fable-5-2</code>) build it in a single pass from one prompt, written the way a founder would describe the idea: a simple invoicing tool for freelancers with clients, invoices, a dashboard and shareable invoice links. Nobody reviewed or corrected the result.</p>
+    <p>That untouched result is frozen in the repository under the tag <a href="https://github.com/efeDaniels/invoicepal-rescue/tree/before-v1"><code>before-v1</code></a>, and the exact prompt is in its commit message. I did not plant bugs or weaken it to make the repair look better. Every problem below was found in the app as generated.</p>
+    <p>It is a React and Supabase app of 1,747 lines. The repair kept the same stack, structure and look, and changed only what a finding required.</p>
+    <figure class="hero-shot">
+      <img src="img/dashboard-after.png" width="1280" height="800" alt="The InvoicePal dashboard after the repair, showing outstanding, overdue and paid totals, a payments chart and recent invoices." loading="lazy">
+      <figcaption>The dashboard after the repair, with invented demo data. It looks almost the same as before, on purpose.</figcaption>
+    </figure>
+  </section>
+
+  <section id="areas">
+    <p class="eyebrow">Before and after</p>
+    <h2>The result, area by area</h2>
+    <p>Two areas were fine from the start and are reported that way. There were no critical problems, meaning nothing that exposed or lost customer data on day one.</p>
+  </section>
+</div>
+
+<div class="wide">
+  <div class="table stack" tabindex="0" role="region" aria-label="Before and after by area">
+    <table>
+      <thead>
+        <tr><th>Area</th><th>As generated</th><th class="num">Found</th><th class="num">Fixed</th><th class="num">Partly</th><th class="num">Not fixed</th><th>After the repair</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Security</th><td data-label="As generated">Data isolation sound. No password reset, weak passwords accepted, no size limits.</td><td data-label="Found" class="num">7</td><td data-label="Fixed" class="num">4</td><td data-label="Partly fixed" class="num">2</td><td data-label="Not fixed" class="num">1</td><td data-label="After the repair">Password reset works, password rules enforced by the server, size limits in the database.</td></tr>
+        <tr><th>Data</th><td data-label="As generated">Good basic rules. No backups, and sent invoices could change.</td><td data-label="Found" class="num">6</td><td data-label="Fixed" class="num">4</td><td data-label="Partly fixed" class="num">2</td><td data-label="Not fixed" class="num">0</td><td data-label="After the repair">Tested backup and restore, currency fixed per invoice, paid invoices locked.</td></tr>
+        <tr><th>Reliability</th><td data-label="As generated">Money maths wrong in rare cases. Failures shown as zeros or raw error text.</td><td data-label="Found" class="num">6</td><td data-label="Fixed" class="num">6</td><td data-label="Partly fixed" class="num">0</td><td data-label="Not fixed" class="num">0</td><td data-label="After the repair">Exact arithmetic, correct totals past 1,000 invoices, clear messages when the connection fails.</td></tr>
+        <tr><th>Performance</th><td data-label="As generated">Fine. Scores of 98 to 100.</td><td data-label="Found" class="num">1</td><td data-label="Fixed" class="num">0</td><td data-label="Partly fixed" class="num">0</td><td data-label="Not fixed" class="num">1</td><td data-label="After the repair">Unchanged. The one fix I tried made pages slower, so I withdrew it.</td></tr>
+        <tr><th>Code health</th><td data-label="As generated">Fine. Small and readable.</td><td data-label="Found" class="num">2</td><td data-label="Fixed" class="num">0</td><td data-label="Partly fixed" class="num">2</td><td data-label="Not fixed" class="num">0</td><td data-label="After the repair">A linter now runs on every change. Still plain JavaScript.</td></tr>
+        <tr><th>Operations</th><td data-label="As generated">Nothing in place: no tests, no monitoring, no written procedures.</td><td data-label="Found" class="num">3</td><td data-label="Fixed" class="num">2</td><td data-label="Partly fixed" class="num">1</td><td data-label="Not fixed" class="num">0</td><td data-label="After the repair">62 tests, a health check, error reporting ready to switch on, a runbook.</td></tr>
+        <tr><th>Usability</th><td data-label="As generated">Works on a phone. Main buttons hard to read, keyboard gaps.</td><td data-label="Found" class="num">3</td><td data-label="Fixed" class="num">3</td><td data-label="Partly fixed" class="num">0</td><td data-label="Not fixed" class="num">0</td><td data-label="After the repair">Accessibility score of 100 on every page tested.</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th>Total</th><td data-label="As generated">0 critical, 5 high, 9 medium, 14 low</td><td data-label="Found" class="num">28</td><td data-label="Fixed" class="num">19</td><td data-label="Partly fixed" class="num">7</td><td data-label="Not fixed" class="num">2</td><td data-label="After the repair"></td></tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="findings">
+    <p class="eyebrow">The findings that mattered most</p>
+    <h2>Six problems a customer would have met</h2>
+    <p>Each one was reproduced before it was fixed, fixed in its own commit, and tested again afterwards.</p>
+  </section>
+</div>
+
+<div class="wide">
+
+  <article class="finding" id="rel-01">
+    <header><span class="id">REL-01</span><span class="tag sev">High</span><span class="tag fixed">Fixed</span></header>
+    <h3>Some invoices came out one cent short</h3>
+    <p>A quarter of an hour at $19.90 is $4.975, which rounds to $4.98. The app charged $4.97. The error was always in the client's favour and always one cent, on a product whose whole job is getting the number right.</p>
+    <div class="shots">
+      <figure><img src="img/rounding-before.png" width="1280" height="800" alt="New invoice screen before the repair: 0.25 hours at 19.90 shows an amount of $4.97." loading="lazy"><figcaption><b>Before.</b> 0.25 × 19.90 shows $4.97.</figcaption></figure>
+      <figure><img src="img/rounding-after.png" width="1280" height="800" alt="New invoice screen after the repair: the same line shows $4.98." loading="lazy"><figcaption><b>After.</b> The same line shows $4.98.</figcaption></figure>
+    </div>
+    <dl>
+      <dt>How often</dt><dd>617,938 of 179,406,000 quantity and price combinations were wrong (0.34%), every one of them one cent under.</dd>
+      <dt>The fix</dt><dd>Amounts are now calculated in whole cents. The original test script finds 0 wrong lines in 200,000 (it found 660 before), and a wider search finds 0 in 25,000,000.</dd>
+      <dt>Evidence</dt><dd><a href="https://github.com/efeDaniels/invoicepal-rescue/commit/da31a12">Commit da31a12</a> · <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/audit/probe-money-realistic.out.txt">audit output</a> · <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/audit/retest/money-exhaustive.out.txt">re-test output</a></dd>
+    </dl>
+  </article>
+
+  <article class="finding" id="data-01">
+    <header><span class="id">DATA-01</span><span class="tag sev">High</span><span class="tag fixed">Fixed</span></header>
+    <h3>Changing one setting rewrote the currency on invoices already sent</h3>
+    <p>The currency was stored once per account. A freelancer who switched their account from dollars to yen changed every past invoice, including the one a client had already been sent. The same link that showed $7,400.00 showed ¥7,400 the next time the client opened it.</p>
+    <div class="shots">
+      <figure><img src="img/currency-before.png" width="900" height="900" alt="Shared invoice before the repair, after the owner changed a setting: the total reads 7,400 yen." loading="lazy"><figcaption><b>Before.</b> The client's link after the owner changed the setting: ¥7,400.</figcaption></figure>
+      <figure><img src="img/currency-after.png" width="900" height="900" alt="The same steps after the repair: the shared invoice still reads 7,400 dollars." loading="lazy"><figcaption><b>After.</b> Same steps. The invoice still reads $7,400.00.</figcaption></figure>
+    </div>
+    <dl>
+      <dt>The fix</dt><dd>Each invoice now records its own currency when it is created. The setting only decides the currency of new invoices. 5 automated tests cover it.</dd>
+      <dt>Evidence</dt><dd><a href="https://github.com/efeDaniels/invoicepal-rescue/commit/f98266f">Commit f98266f</a> · <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/AUDIT.md">audit, DATA-01</a></dd>
+    </dl>
+  </article>
+
+  <article class="finding" id="sec-01">
+    <header><span class="id">SEC-01</span><span class="tag sev">High</span><span class="tag fixed">Fixed</span></header>
+    <h3>A customer who forgot their password was locked out for good</h3>
+    <p>There was no "forgot password" link and no reset page. Every forgotten password would have become a lost customer or a manual support job the founder had no tool for.</p>
+    <div class="shots">
+      <figure><img src="img/login-before.png" width="1280" height="800" alt="Login page before the repair, with no forgot-password link." loading="lazy"><figcaption><b>Before.</b> No way to reset a password.</figcaption></figure>
+      <figure><img src="img/login-after.png" width="1280" height="800" alt="Login page after the repair, with a forgot-password link." loading="lazy"><figcaption><b>After.</b> A reset link by email, and a page to choose a new password.</figcaption></figure>
+    </div>
+    <dl>
+      <dt>The fix</dt><dd>A reset request page and a new-password page. Walked through in a browser from the email link to signing in with the new password, and a used link is refused. 3 automated tests.</dd>
+      <dt>Still to confirm</dt><dd>Delivery through a real email provider. The local test used a mail catcher.</dd>
+      <dt>Evidence</dt><dd><a href="https://github.com/efeDaniels/invoicepal-rescue/commit/2ead238">Commit 2ead238</a></dd>
+    </dl>
+  </article>
+
+  <article class="finding" id="data-02">
+    <header><span class="id">DATA-02</span><span class="tag sev">High</span><span class="tag fixed">Fixed</span></header>
+    <h3>There was no backup of anyone's data</h3>
+    <p>The free database plan includes no backups, and the app shipped with no export and no restore instructions. One bad query or one mistaken delete would have taken every customer's invoices with nothing to restore from.</p>
+    <dl>
+      <dt>The fix</dt><dd>A nightly backup job, a restore script and a written procedure. The procedure was run as a drill: back up, wipe the database, rebuild it, restore, compare. 193 accounts, 9,348 invoices and 14,950 invoice lines came back identical.</dd>
+      <dt>What went wrong</dt><dd>The drill passed, then failed when I repeated it at the re-test. Database rules I had added later stopped an older row from being restored. I corrected the restore script and the drill passes again. That is exactly what a restore drill is for.</dd>
+      <dt>Still to confirm</dt><dd>The nightly job has not run yet, because nothing is hosted.</dd>
+      <dt>Evidence</dt><dd><a href="https://github.com/efeDaniels/invoicepal-rescue/commit/9c09cac">Commit 9c09cac</a> · <a href="https://github.com/efeDaniels/invoicepal-rescue/commit/9392617">correction 9392617</a> · <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/audit/retest/backup-drill-1-failed.out.txt">failed drill</a> · <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/audit/retest/backup-drill-2-after-fix.out.txt">passing drill</a></dd>
+    </dl>
+  </article>
+
+  <article class="finding" id="ops-01">
+    <header><span class="id">OPS-01</span><span class="tag sev">High</span><span class="tag fixed">Fixed</span></header>
+    <h3>Nothing would have caught the next mistake</h3>
+    <p>The app had no automated tests. The rules that keep one customer's data away from another worked, but only because nobody had touched them. The next change, by a person or an AI tool, could have broken them without anyone noticing.</p>
+    <dl>
+      <dt>The fix</dt><dd>62 automated tests in 11 files. 16 of them sign in as one account and try to read, change or delete another account's data. To check the tests themselves, I switched the protection off on one table and 4 tests failed, as they should.</dd>
+      <dt>Still to confirm</dt><dd>The tests are set up to run on every code change on GitHub. That has not run yet.</dd>
+      <dt>Evidence</dt><dd><a href="https://github.com/efeDaniels/invoicepal-rescue/commit/2ce5ab4">Commit 2ce5ab4</a> · <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/audit/retest/test-suite.out.txt">test output</a></dd>
+    </dl>
+  </article>
+
+  <article class="finding" id="rel-04">
+    <header><span class="id">REL-04</span><span class="tag sev">Medium</span><span class="tag fixed">Fixed</span></header>
+    <h3>With no connection, the app told users they had earned nothing</h3>
+    <p>Offline, the dashboard showed raw error text above totals of $0.00. If the server never answered, it showed a spinner forever. A client opening a valid invoice link with no connection was told the link might be wrong.</p>
+    <div class="shots">
+      <figure><img src="img/offline-before.png" width="1280" height="800" alt="Dashboard before the repair with no connection: the text TypeError: Failed to fetch above four totals of zero dollars." loading="lazy"><figcaption><b>Before.</b> "TypeError: Failed to fetch" and $0.00 everywhere.</figcaption></figure>
+      <figure><img src="img/offline-after.png" width="1280" height="800" alt="The app after the repair with no connection: a message saying We could not load this, with a Try again button." loading="lazy"><figcaption><b>After.</b> A plain message, no false totals, and a way to retry.</figcaption></figure>
+    </div>
+    <dl>
+      <dt>The fix</dt><dd>Totals are hidden when loading fails, requests give up after 15 seconds, and the public invoice page says "Could not reach the server" when that is what happened. 4 automated tests.</dd>
+      <dt>Limit</dt><dd>Offline, the message still takes 7 to 8 seconds to appear, because the data library retries first.</dd>
+      <dt>Evidence</dt><dd><a href="https://github.com/efeDaniels/invoicepal-rescue/commit/f46b935">Commit f46b935</a></dd>
+    </dl>
+  </article>
+
+</div>
+
+<div class="wrap">
+  <section id="measured">
+    <p class="eyebrow">Measured</p>
+    <h2>The numbers, before and after</h2>
+    <p>Same scripts, same settings, run against the app as generated and the app after the repair. Not everything improved, and the table says so.</p>
+  </section>
+</div>
+
+<div class="wide">
+  <div class="table" tabindex="0" role="region" aria-label="Measurements before and after">
+    <table>
+      <thead><tr><th>Measure</th><th>Before</th><th>After</th></tr></thead>
+      <tbody>
+        <tr><th>Automated tests</th><td>0</td><td>62, all passing</td></tr>
+        <tr><th>Invoice lines one cent short</th><td>660 of 200,000</td><td>0 of 200,000</td></tr>
+        <tr><th>"Total paid" for a true total of 100,500.00</th><td>$100,000.00</td><td>$100,500.00</td></tr>
+        <tr><th>Sent invoice after a currency change</th><td>¥7,400</td><td>$7,400.00</td></tr>
+        <tr><th>Password "password" accepted by the server</th><td>Yes</td><td>No</td></tr>
+        <tr><th>Backup restored and compared</th><td>No backup existed</td><td>9,348 invoices identical</td></tr>
+        <tr><th>Database changes kept in the code history</th><td>0 files</td><td>8 files</td></tr>
+        <tr><th>Accessibility score (Lighthouse, 8 runs)</th><td>90 to 95</td><td>100 on all 8</td></tr>
+        <tr><th>Button contrast failures (21 page checks)</th><td>21</td><td>0</td></tr>
+        <tr class="same"><th>Performance score (Lighthouse, 8 runs)</th><td>98 to 100</td><td>98 to 100, unchanged</td></tr>
+        <tr class="same"><th>Largest paint, dashboard on a simulated phone</th><td>2.41 s</td><td>2.41 s, unchanged</td></tr>
+        <tr class="same"><th>JavaScript download</th><td>531.1 kB</td><td>542.6 kB, slightly larger</td></tr>
+        <tr class="same"><th>Dependencies with known vulnerabilities</th><td>0</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="wrap">
+  <p class="note">All measurements were taken on a local copy of the app, with a production build and a local database. Page-speed numbers from a local machine are useful for comparing before with after, not as a claim about speed on the live internet. Full tables are in the <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/RETEST.md">re-test report</a>.</p>
+
+  <section id="caught">
+    <p class="eyebrow">Checking my own work</p>
+    <h2>Three things the re-test corrected</h2>
+    <p>After the repair I tested every finding again from scratch. Three things turned out differently from what I had reported, and they are recorded as found.</p>
+    <ol class="caught">
+      <li><strong>The backup could not be restored.</strong> A later fix broke the restore that had passed earlier. Corrected, and the drill repeated. Details are under DATA-02 above.</li>
+      <li><strong>My speed fix made pages slower.</strong> I split the code so each screen loads on demand. It saved about 2 kB and delayed the first full view of the phone login page from 0.75 s to 1.96 s. I measured it, withdrew it in <a href="https://github.com/efeDaniels/invoicepal-rescue/commit/6e96042">its own commit</a>, and measured again: back to 0.75 s.</li>
+      <li><strong>One planned fix did not work.</strong> Sign-up reveals whether an email address already has an account. The audit said switching on email confirmation would stop that. I tested it both ways and it does not, so the finding stays open.</li>
+    </ol>
+  </section>
+
+  <section id="left">
+    <p class="eyebrow">Left alone</p>
+    <h2>What I did not fix, and why</h2>
+    <p>A repair is not a rewrite. These were left on purpose, and each is written up in the repository.</p>
+    <ul class="plain">
+      <li><strong>Sign-up reveals whether an address has an account</strong> (low). A real fix needs sign-up to go through a server function that answers the same either way. That is a new piece of the system, not a repair.</li>
+      <li><strong>The app ships as one large file</strong> (low). Most of it is the framework every screen needs. The fix I tried was slower, so the original stays.</li>
+      <li><strong>Old invoices show the client's current address.</strong> Paid invoices can no longer be edited or deleted, but freezing the client's details on each invoice means changing how the data is stored and every screen that shows an invoice.</li>
+      <li><strong>No undo for deletes, no self-service export or account deletion.</strong> These are new features. There is a tested export query and a written procedure for doing both by hand.</li>
+      <li><strong>Share links never expire.</strong> They can be switched off, and sharing a draft now asks first.</li>
+      <li><strong>No conversion to TypeScript.</strong> It would mean rewriting every file. A linter was added instead.</li>
+      <li><strong>Nothing limits how many accounts or invoices can be created.</strong> Field sizes and items per invoice are now capped. Sign-up rate limits depend on the hosting service and could not be tested locally.</li>
+    </ul>
+    <p class="note">The complete list, with reasons, is in <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/NOT_FIXED.md">NOT_FIXED.md</a>.</p>
+  </section>
+
+  <section id="fine">
+    <p class="eyebrow">Credit where due</p>
+    <h2>What the AI got right</h2>
+    <p>An honest audit has clean sections. These were tested as hard as everything else and needed no repair.</p>
+    <ul class="plain">
+      <li><strong>One customer could not reach another's data.</strong> 37 attacks from a second account and from a visitor with no account were all blocked.</li>
+      <li><strong>No script injection.</strong> Code typed into every text field was shown as plain text on all six screens that display it.</li>
+      <li><strong>No secret keys in the app</strong>, and no dependencies with known vulnerabilities.</li>
+      <li><strong>Fast pages.</strong> Performance scores of 98 to 100 before I touched anything.</li>
+      <li><strong>A working phone layout</strong>, with no page scrolling sideways.</li>
+    </ul>
+    <p>The lesson is not that AI-built apps are full of security holes. This one was not. It was missing the unglamorous parts that only matter once real customers and real money arrive.</p>
+  </section>
+
+  <section id="links">
+    <p class="eyebrow">See for yourself</p>
+    <h2>The app, the code and the full audit</h2>
+    <div class="links">
+      <div class="card">
+        <h3>The fixed app</h3>
+        <p><span class="pending">Live link added at publish</span></p>
+        <p class="note">Demo login: <span class="pending">added at publish</span>. Demo data is invented.</p>
+      </div>
+      <div class="card">
+        <h3>The code</h3>
+        <p><a href="https://github.com/efeDaniels/invoicepal-rescue">Repository on GitHub</a></p>
+        <p class="note">One commit per finding. The untouched starting app is the <a href="https://github.com/efeDaniels/invoicepal-rescue/tree/before-v1">before-v1</a> tag.</p>
+      </div>
+      <div class="card">
+        <h3>The reports</h3>
+        <p><a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/AUDIT.md">Full audit</a>, all 28 findings</p>
+        <p class="note"><a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/RETEST.md">Re-test</a> and <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/RUNBOOK.md">runbook</a></p>
+      </div>
+    </div>
+    <p class="note after-cards">The starting app is not running anywhere. It exists only as screenshots and tagged code, so there is no deliberately weaker version online.</p>
+  </section>
+
+  <div class="cta">
+    <h2>Built your app with an AI tool?</h2>
+    <p>I do this audit and repair for a fixed price. You get a report like this one for your own app: what is fine, what is not, what I fixed and the evidence for each.</p>
+    <p><span class="pending">Contact link added at publish</span></p>
+  </div>
+
+  <footer>
+    <p>InvoicePal is a demonstration app made for this case study. All names, clients and amounts shown are invented.</p>
+  </footer>
+</div>
+</main>
+</body>
+</html>
