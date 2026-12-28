@@ -1,19 +1,23 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { isConfigured } from './lib/supabase'
 import Layout from './components/Layout'
 import { LoadError, Spinner } from './components/ui'
 import SetupNotice from './pages/SetupNotice'
-import AuthPage from './pages/AuthPage'
-import Dashboard from './pages/Dashboard'
-import Invoices from './pages/Invoices'
-import InvoiceEditor from './pages/InvoiceEditor'
-import InvoiceDetail from './pages/InvoiceDetail'
-import Clients from './pages/Clients'
-import Settings from './pages/Settings'
-import PublicInvoice from './pages/PublicInvoice'
-import ForgotPassword from './pages/ForgotPassword'
-import ResetPassword from './pages/ResetPassword'
+
+// Each screen's code is downloaded when it is first opened, so a client opening a shared
+// invoice does not download the whole app.
+const AuthPage = lazy(() => import('./pages/AuthPage'))
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Invoices = lazy(() => import('./pages/Invoices'))
+const InvoiceEditor = lazy(() => import('./pages/InvoiceEditor'))
+const InvoiceDetail = lazy(() => import('./pages/InvoiceDetail'))
+const Clients = lazy(() => import('./pages/Clients'))
+const Settings = lazy(() => import('./pages/Settings'))
+const PublicInvoice = lazy(() => import('./pages/PublicInvoice'))
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
+const ResetPassword = lazy(() => import('./pages/ResetPassword'))
 
 function RequireAuth() {
   const { session, loading, profileStatus, retryProfile } = useAuth()
@@ -40,6 +44,7 @@ export default function App() {
   if (!isConfigured) return <SetupNotice />
 
   return (
+    <Suspense fallback={<Spinner className="min-h-screen" />}>
     <Routes>
       {/* Public, read-only invoice page. No account needed. */}
       <Route path="/i/:token" element={<PublicInvoice />} />
@@ -72,5 +77,6 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
+    </Suspense>
   )
 }
