@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Case study: making an AI-built invoicing app ready for customers</title>
+<meta name="author" content="Mehmet Efe Yılmaz">
 <meta name="description" content="An AI built an invoicing app in one pass. An audit found 28 problems; 19 are fixed, including all 5 serious ones. Every number on this page links to its evidence.">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
@@ -22,13 +23,13 @@
 <main id="main">
 <div class="wrap">
 
-  <p class="draft"><strong>Draft, not published.</strong> Nothing is online yet. Links to the code will work once the repository is public, and the dotted items (live app, demo login, contact) are filled in at publish.</p>
+  <p class="draft"><strong>Draft, not published.</strong> Nothing is online yet. Links to the code will work once the repository is public, and the dotted items (live app, demo login) are filled in at publish.</p>
 
   <h1>An AI built this invoicing app in one go. Here is what it took to make it safe for paying customers.</h1>
 
   <p class="lead">The app kept every customer's data separate, which is the part AI-built apps usually get wrong. It still had 28 problems, 5 of them serious: invoices a cent short, sent invoices that changed currency, no way back in after a forgotten password, no backups and no tests. 19 of the 28 are now fixed, including all 5 serious ones.</p>
 
-  <p class="byline">Audited, repaired and re-tested on 28 December 2026 · <span class="pending">your name</span></p>
+  <p class="byline">Audited, repaired and re-tested on 28 December 2026 · Mehmet Efe Yılmaz</p>
 </div>
 
 <div class="wide">
@@ -144,7 +145,7 @@
     <dl>
       <dt>The fix</dt><dd>A nightly backup job, a restore script and a written procedure. The procedure was run as a drill: back up, wipe the database, rebuild it, restore, compare. 193 accounts, 9,348 invoices and 14,950 invoice lines came back identical.</dd>
       <dt>What went wrong</dt><dd>The drill passed, then failed when I repeated it at the re-test. Database rules I had added later stopped an older row from being restored. I corrected the restore script and the drill passes again. That is exactly what a restore drill is for.</dd>
-      <dt>Still to confirm</dt><dd>The nightly job has not run yet, because nothing is hosted.</dd>
+      <dt>Not switched on</dt><dd>The nightly backup job is in the repository but is not running for this demo, which holds only invented data. The restore was proven on a local copy.</dd>
       <dt>Evidence</dt><dd><a href="https://github.com/efeDaniels/invoicepal-rescue/commit/9c09cac">Commit 9c09cac</a> · <a href="https://github.com/efeDaniels/invoicepal-rescue/commit/9392617">correction 9392617</a> · <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/audit/retest/backup-drill-1-failed.out.txt">failed drill</a> · <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/audit/retest/backup-drill-2-after-fix.out.txt">passing drill</a></dd>
     </dl>
   </article>
@@ -278,7 +279,8 @@
   <div class="cta">
     <h2>Built your app with an AI tool?</h2>
     <p>I do this audit and repair for a fixed price. You get a report like this one for your own app: what is fine, what is not, what I fixed and the evidence for each.</p>
-    <p><span class="pending">Contact link added at publish</span></p>
+    <p><a class="button" href="mailto:mehmetefeyilmazeem@gmail.com">Email me</a></p>
+    <p class="note">mehmetefeyilmazeem@gmail.com</p>
   </div>
 
   <footer>
