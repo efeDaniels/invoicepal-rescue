@@ -12,6 +12,8 @@ import InvoiceDetail from './pages/InvoiceDetail'
 import Clients from './pages/Clients'
 import Settings from './pages/Settings'
 import PublicInvoice from './pages/PublicInvoice'
+import ForgotPassword from './pages/ForgotPassword'
+import ResetPassword from './pages/ResetPassword'
 
 function RequireAuth() {
   const { session, loading } = useAuth()
@@ -47,7 +49,10 @@ export default function App() {
         <Route element={<GuestOnly />}>
           <Route path="/login" element={<AuthPage mode="login" />} />
           <Route path="/signup" element={<AuthPage mode="signup" />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
         </Route>
+        {/* Opened from the reset email, which signs the user in: reachable with or without a session. */}
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route element={<RequireAuth />}>
           <Route element={<Layout />}>
             <Route path="/" element={<Dashboard />} />

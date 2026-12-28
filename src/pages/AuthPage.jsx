@@ -100,6 +100,13 @@ export default function AuthPage({ mode }) {
                 <Button type="submit" variant="accent" loading={busy} className="w-full py-2.5">
                   {isSignup ? 'Create account' : 'Log in'}
                 </Button>
+                {!isSignup && (
+                  <p className="text-center text-sm">
+                    <Link to="/forgot-password" className="font-medium text-emerald-700 hover:underline">
+                      Forgot your password?
+                    </Link>
+                  </p>
+                )}
               </form>
               <p className="mt-6 text-center text-sm text-zinc-500">
                 {isSignup ? 'Already have an account? ' : "Don't have an account? "}
