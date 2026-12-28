@@ -18,7 +18,13 @@ and corrected if needed, when the hosted project exists.
 | Uptime checks | UptimeRobot (Free) | checks every 5 minutes |
 | Tests, nightly backup, daily health check | GitHub Actions | free for public repositories |
 
-Addresses, once deployed: _to be filled in at deployment._
+Addresses of the public demo (28 December 2026):
+
+- App: <https://invoicepal-demo.pages.dev>
+- Case study: <https://invoicepal-case-study.pages.dev>
+- Database: Supabase project `rbftchgdleigaucmmlud`
+
+The demo uses no error tracking, uptime monitor or nightly backup; see "The public demo" in section 3.
 
 ## 2. Secrets and settings
 
@@ -46,13 +52,40 @@ npx supabase db push --remote
 `db push` lists the migrations it will apply and asks before running them. Take a backup first
 (section 6) if a migration changes or removes existing columns.
 
-### Web app (not yet run)
+### Web app (first deployed 28 December 2026)
 
-Cloudflare Pages builds from the GitHub repository on every push to `main`.
+The demo is uploaded straight from a computer to Cloudflare Pages with Wrangler. Nothing deploys
+automatically on a push. (Connecting the GitHub repository in the Cloudflare dashboard is the
+alternative: build command `npm run build`, output folder `dist`, and the `VITE_…` variables.)
 
-- Build command: `npm run build`
-- Output folder: `dist`
-- Variables: the three `VITE_…` names from section 2
+1. Put the hosted project's address and publishable key in `.env.hosted` (same two names as
+   `.env.example`; the file is git-ignored).
+2. Build and check that the build points at the hosted project:
+
+   ```bash
+   npx vite build --mode hosted
+   grep -c 54321 dist/assets/*.js   # must print 0: no local database address
+   ```
+
+3. Upload, **from a folder outside this project**:
+
+   ```bash
+   cd /tmp && npx wrangler pages deploy /full/path/to/invoicepal-rescue/dist --project-name invoicepal-demo --branch main
+   ```
+
+   Run from inside the project, Wrangler 4 offered to "set up" the project for Cloudflare Workers:
+   it rewrote `package.json`, `vite.config.js` and `.gitignore`, added `wrangler.jsonc`, and
+   rebuilt the app with the local settings. That happened on the first deploy and put a build
+   pointing at `127.0.0.1` online for a few minutes. If it happens again: `git checkout` the
+   changed files, delete `wrangler.jsonc`, run `npm ci`, and rebuild.
+
+4. The case-study page is the `case-study/` folder without `serve.mjs`, uploaded the same way to
+   the project `invoicepal-case-study`.
+
+Both projects were created with `wrangler pages project create <name> --production-branch main --force`
+(`--force` keeps them on Cloudflare Pages, where `public/_redirects` and `public/_headers` work
+as written).
+
 - `public/_redirects` sends every address to the app, and `public/_headers` sets the security
   headers and keeps shared invoices out of search engines. Both are copied into `dist` by the build.
 
@@ -64,7 +97,7 @@ After a deploy, check:
 4. `curl -I https://<site>/i/anything` shows `x-robots-tag: noindex, nofollow`.
 5. The browser console shows no "Content Security Policy" errors while you use each screen.
 
-### Supabase project settings (not yet set)
+### Supabase project settings (set by the owner for the demo; site URL and SMTP not set)
 
 These live in the Supabase dashboard, not in the repository. `supabase/config.jsonc` holds the
 same values for local development.

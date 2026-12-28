@@ -23,8 +23,6 @@
 <main id="main">
 <div class="wrap">
 
-  <p class="draft"><strong>Draft, not published.</strong> Nothing is online yet. Links to the code will work once the repository is public, and the dotted items (live app, demo login) are filled in at publish.</p>
-
   <h1>An AI built this invoicing app in one go. Here is what it took to make it safe for paying customers.</h1>
 
   <p class="lead">The app kept every customer's data separate, which is the part AI-built apps usually get wrong. It still had 28 problems, 5 of them serious: invoices a cent short, sent invoices that changed currency, no way back in after a forgotten password, no backups and no tests. 19 of the 28 are now fixed, including all 5 serious ones.</p>
@@ -133,7 +131,7 @@
     </div>
     <dl>
       <dt>The fix</dt><dd>A reset request page and a new-password page. Walked through in a browser from the email link to signing in with the new password, and a used link is refused. 3 automated tests.</dd>
-      <dt>Still to confirm</dt><dd>Delivery through a real email provider. The local test used a mail catcher.</dd>
+      <dt>Not tested</dt><dd>Delivery through a real email provider. The test used a local mail catcher, and the live demo has no email provider connected.</dd>
       <dt>Evidence</dt><dd><a href="https://github.com/efeDaniels/invoicepal-rescue/commit/2ead238">Commit 2ead238</a></dd>
     </dl>
   </article>
@@ -156,7 +154,7 @@
     <p>The app had no automated tests. The rules that keep one customer's data away from another worked, but only because nobody had touched them. The next change, by a person or an AI tool, could have broken them without anyone noticing.</p>
     <dl>
       <dt>The fix</dt><dd>62 automated tests in 11 files. 16 of them sign in as one account and try to read, change or delete another account's data. To check the tests themselves, I switched the protection off on one table and 4 tests failed, as they should.</dd>
-      <dt>Still to confirm</dt><dd>The tests are set up to run on every code change on GitHub. That has not run yet.</dd>
+      <dt>On GitHub</dt><dd>The tests run on every code change. The first run there failed on a lint mistake of mine in this page's own files; after the correction it passes.</dd>
       <dt>Evidence</dt><dd><a href="https://github.com/efeDaniels/invoicepal-rescue/commit/2ce5ab4">Commit 2ce5ab4</a> · <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/audit/retest/test-suite.out.txt">test output</a></dd>
     </dl>
   </article>
@@ -210,7 +208,7 @@
 </div>
 
 <div class="wrap">
-  <p class="note">All measurements were taken on a local copy of the app, with a production build and a local database. Page-speed numbers from a local machine are useful for comparing before with after, not as a claim about speed on the live internet. Full tables are in the <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/RETEST.md">re-test report</a>.</p>
+  <p class="note">All measurements were taken on a local copy of the app, with a production build and a local database, before the demo went online. Page-speed numbers from a local machine are useful for comparing before with after, not as a claim about speed on the live internet. Full tables are in the <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/RETEST.md">re-test report</a>.</p>
 
   <section id="caught">
     <p class="eyebrow">Checking my own work</p>
@@ -259,8 +257,9 @@
     <div class="links">
       <div class="card">
         <h3>The fixed app</h3>
-        <p><span class="pending">Live link added at publish</span></p>
-        <p class="note">Demo login: <span class="pending">added at publish</span>. Demo data is invented.</p>
+        <p><a href="https://invoicepal-demo.pages.dev/login">invoicepal-demo.pages.dev</a></p>
+        <p class="note">Demo login: <code>demo@example.com</code><br>Password: <code>InvoicePal-demo-1</code></p>
+        <p class="note">Or open a <a href="https://invoicepal-demo.pages.dev/i/5f0c7a52-3d1e-4b8a-9c66-2e7d1a4b9f10">sample shared invoice</a>, no login needed.</p>
       </div>
       <div class="card">
         <h3>The code</h3>
@@ -273,7 +272,7 @@
         <p class="note"><a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/RETEST.md">Re-test</a> and <a href="https://github.com/efeDaniels/invoicepal-rescue/blob/main/RUNBOOK.md">runbook</a></p>
       </div>
     </div>
-    <p class="note after-cards">The starting app is not running anywhere. It exists only as screenshots and tagged code, so there is no deliberately weaker version online.</p>
+    <p class="note after-cards">The live copy is a demo: the data is invented, new sign-ups are switched off, the account resets itself every night, and no email provider is connected, so the password-reset email is not sent there. The starting app is not running anywhere. It exists only as screenshots and tagged code, so there is no deliberately weaker version online.</p>
   </section>
 
   <div class="cta">

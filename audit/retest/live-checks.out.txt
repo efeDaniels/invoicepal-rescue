@@ -1,0 +1,31 @@
+Live checks, 28 December 2026
+
+== https://invoicepal-demo.pages.dev
+200 /
+200 /login
+200 /invoices
+200 /i/anything
+200 /robots.txt
+-- headers on /
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co https://*.sentry.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: DENY
+-- headers on /i/anything
+x-robots-tag: noindex, nofollow
+-- x-robots-tag on /login: 0
+
+== health check on the hosted database
+{"time": "...", "status": "ok"}
+visitor reading invoices table: 401
+
+== https://invoicepal-case-study.pages.dev
+content-security-policy: default-src 'none'; connect-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: DENY
+200 text/plain; charset=utf-8 /robots.txt
+-- Lighthouse, one run each
+desktop performance 100 accessibility 100 best-practices 100 seo 100 LCP 490 ms transfer 332 kB failed: []
+mobile performance 100 accessibility 100 best-practices 100 seo 100 LCP 1036 ms transfer 98 kB failed: []

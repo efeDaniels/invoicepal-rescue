@@ -24,17 +24,19 @@ partly done, or could not be confirmed yet. Finding numbers refer to [AUDIT.md](
 | Automated browser tests | The 62 automated tests cover the database rules and the calculations. Screen behaviour (error screens, keyboard use, reset-password flow) was checked by scripted browser runs during the repair, but those are not part of the test suite |
 | Existing rows and the new rules | The new database rules apply to every new or changed row. Rows that already existed are not re-checked (the constraints are `NOT VALID`). A production database with real data would need a clean-up pass before validating them |
 
-## Done in the code, not yet confirmed in production
+## Checked on the live demo, 28 December 2026
 
-Nothing is hosted yet, so these cannot be called fixed until they are checked on the live site.
+The app now runs as a public demo. Output: [audit/retest/live-checks.out.txt](audit/retest/live-checks.out.txt).
 
-| Finding | Waiting for |
+| Finding | Result on the live demo |
 |---|---|
-| SEC-02 password rules | The same two settings applied in the hosted project (they are enforced locally and tested) |
-| SEC-06 security headers, SEC-04 `X-Robots-Tag` | A deploy to Cloudflare Pages, then the `curl -I` checks in the runbook |
-| OPS-02 error tracking and uptime checks | A Sentry project and an UptimeRobot monitor; the daily health-check job needs the hosted address |
-| DATA-02 nightly backup job | The restore was tested locally with a real backup. The scheduled job itself has never run |
-| OPS-01 CI | The workflow file exists; it has not run on GitHub because the repository is not pushed yet |
+| SEC-06 security headers, SEC-04 `X-Robots-Tag` | **Confirmed.** All five headers are served; shared-invoice addresses answer `noindex, nofollow` and the login page does not |
+| DATA-04 migrations | **Confirmed.** All 8 migrations applied to the hosted database with `db push --remote` |
+| OPS-01 CI | **Confirmed.** The workflow runs on GitHub. Its first run failed on a lint error in the case-study files; after the fix it passes |
+| OPS-02 daily health check | **Confirmed** for the health check: the daily job ran once by hand and passed. Error tracking and an uptime monitor were **not set up**; the demo does not use them, so OPS-02 stays partly fixed |
+| SEC-02 password rules | **Set in the dashboard by the owner, not verified.** Sign-ups are closed on the demo, so there is nothing to test them with |
+| DATA-02 nightly backup job | **Switched off on purpose.** The demo holds only invented data. The restore was tested locally with a real backup; the scheduled job has never run |
+| SEC-01 reset email | **Not tested live.** No email provider is connected to the demo |
 
 ## Not verified in the audit, still not verified
 

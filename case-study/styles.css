@@ -215,3 +215,5 @@ footer { color: var(--muted); font-size: 0.85rem; padding: 0 0 3rem; }
   .stack td.num { text-align: left; display: inline-block; margin-right: 0.9rem; }
   .stack td:empty { display: none; }
 }
+
+.card code { white-space: nowrap; font-size: 0.8em; }

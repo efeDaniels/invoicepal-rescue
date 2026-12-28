@@ -2,6 +2,10 @@
 
 **Date:** 28 December 2026 · **Compared:** `before-v1` (as generated) against `main` after Stage 3
 
+**Live checks, same day:** the app was then put online as a public demo. What was and was not
+confirmed there is in [NOT_FIXED.md](NOT_FIXED.md#checked-on-the-live-demo-28-december-2026);
+the "to confirm live" columns below are as written before that.
+
 **Updated the same day:** the PERF-01 change was withdrawn after this re-test measured it as
 slower. The Speed and Bundle sections below were measured again on the app without it.
 
