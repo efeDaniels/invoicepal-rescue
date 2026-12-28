@@ -31,7 +31,7 @@ Check it works: GitHub → Actions → Database backup → Run workflow. A green
 
    ```bash
    npx supabase link --project-ref <project-ref>
-   npx supabase db push
+   npx supabase db push --remote
    ```
 
 3. Load the data. The script refuses to run if the target already holds data.

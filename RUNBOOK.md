@@ -34,13 +34,13 @@ Nothing secret is stored in the repository. `.env.local` is ignored by git.
 
 ## 3. Deploy
 
-### Database (not yet run against a hosted project)
+### Database (first run against the hosted project on 28 December 2026)
 
 Every database change is a file in `supabase/migrations/`. To apply new ones:
 
 ```bash
 npx supabase link --project-ref <project-ref>
-npx supabase db push
+npx supabase db push --remote
 ```
 
 `db push` lists the migrations it will apply and asks before running them. Take a backup first
@@ -78,6 +78,19 @@ same values for local development.
 | … → Password requirements | letters and digits | SEC-02 |
 | Authentication → Emails → SMTP | your own provider | the built-in sender allows 2 emails an hour, to team members only |
 | Authentication → Rate Limits | leave the defaults on | could not be tested locally; check after deploy |
+
+### The public demo (portfolio only)
+
+The live copy is a demo with one shared login, printed on the case-study page. It is not set up
+the way a real product would be:
+
+- **New sign-ups are switched off** in the Supabase dashboard, so the demo login is the only way in.
+- **The demo account resets itself every night.** [demo/demo-reset.sql](demo/demo-reset.sql) is run
+  once in the Supabase SQL Editor. It is not a migration and not part of the app. It restores the
+  demo password and the invented clients and invoices at 04:00 UTC, because any visitor can change
+  them. Tested locally on 28 December 2026: after deleting everything and changing the password
+  as a signed-in visitor, one run put all of it back.
+- **The nightly backup job is switched off.** The demo holds only invented data.
 
 ## 4. Before every release
 

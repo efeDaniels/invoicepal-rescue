@@ -23,7 +23,7 @@ The database lives in `supabase/migrations/` and is applied with the Supabase CL
 
 ```bash
 npx supabase link --project-ref <your-project-ref>
-npx supabase db push
+npx supabase db push --remote
 ```
 
 Never paste these files into the SQL Editor by hand: `db push` records which migrations have run.
