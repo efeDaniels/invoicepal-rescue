@@ -87,7 +87,7 @@ export default function AuthPage({ mode }) {
                 <Field label="Email">
                   <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} placeholder="you@example.com" />
                 </Field>
-                <Field label="Password" hint={isSignup ? 'At least 8 characters.' : undefined}>
+                <Field label="Password" hint={isSignup ? 'At least 8 characters, with letters and numbers.' : undefined}>
                   <input
                     type="password"
                     required

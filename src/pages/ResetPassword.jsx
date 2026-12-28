@@ -41,7 +41,7 @@ export default function ResetPassword() {
             <p className="mt-2 text-sm text-zinc-500">For {session.user.email}.</p>
             <form onSubmit={handleSubmit} className="mt-8 space-y-4">
               <ErrorBanner message={error} />
-              <Field label="New password" hint="At least 8 characters.">
+              <Field label="New password" hint="At least 8 characters, with letters and numbers.">
                 <input type="password" required autoFocus autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
               </Field>
               <Field label="Repeat new password">
