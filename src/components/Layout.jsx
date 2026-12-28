@@ -1,9 +1,7 @@
-import { Suspense } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { FileText, LayoutDashboard, LogOut, Settings, Users } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import Logo from './Logo'
-import { Spinner } from './ui'
 
 const nav = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -65,10 +63,7 @@ export default function Layout() {
 
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none px-4 pt-6 pb-24 md:ml-60 md:px-10 md:py-10 print:m-0 print:p-0">
         <div className="mx-auto max-w-5xl">
-          {/* Keeps the sidebar on screen while the next page's code loads. */}
-          <Suspense fallback={<Spinner />}>
-            <Outlet />
-          </Suspense>
+          <Outlet />
         </div>
       </main>
 
