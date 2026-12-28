@@ -2,7 +2,7 @@ import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { isConfigured } from './lib/supabase'
 import Layout from './components/Layout'
-import { Spinner } from './components/ui'
+import { LoadError, Spinner } from './components/ui'
 import SetupNotice from './pages/SetupNotice'
 import AuthPage from './pages/AuthPage'
 import Dashboard from './pages/Dashboard'
@@ -16,10 +16,15 @@ import ForgotPassword from './pages/ForgotPassword'
 import ResetPassword from './pages/ResetPassword'
 
 function RequireAuth() {
-  const { session, loading } = useAuth()
+  const { session, loading, profileStatus, retryProfile } = useAuth()
   const location = useLocation()
   if (loading) return <Spinner className="min-h-screen" />
   if (!session) return <Navigate to="/login" replace state={{ from: location.pathname }} />
+  // Wait for the account settings (they carry the currency) instead of guessing US dollars.
+  if (profileStatus === 'loading') return <Spinner className="min-h-screen" />
+  if (profileStatus === 'error') {
+    return <LoadError className="min-h-screen justify-center" message="Your account settings could not be loaded. Check your connection and try again." onRetry={retryProfile} />
+  }
   return <Outlet />
 }
 

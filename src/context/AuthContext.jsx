@@ -8,6 +8,9 @@ export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [loading, setLoading] = useState(true)
   const [profile, setProfile] = useState(null)
+  // 'loading' until the account settings have arrived, 'error' if they could not be loaded.
+  // Nothing that shows money may render before this is 'ready': the currency comes from here.
+  const [profileStatus, setProfileStatus] = useState('loading')
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -28,11 +31,23 @@ export function AuthProvider({ children }) {
   const refreshProfile = useCallback(async () => {
     if (!userId) {
       setProfile(null)
+      setProfileStatus('loading')
       return
     }
-    const { data } = await supabase.from('profiles').select('*').eq('user_id', userId).maybeSingle()
+    const { data, error } = await supabase.from('profiles').select('*').eq('user_id', userId).maybeSingle()
+    if (error) {
+      setProfileStatus('error')
+      return
+    }
+    // No row yet is fine: a new account has not saved any settings.
     setProfile(data ?? null)
+    setProfileStatus('ready')
   }, [userId])
+
+  const retryProfile = useCallback(() => {
+    setProfileStatus('loading')
+    return refreshProfile()
+  }, [refreshProfile])
 
   useEffect(() => {
     refreshProfile()
@@ -44,11 +59,13 @@ export function AuthProvider({ children }) {
       user: session?.user ?? null,
       loading,
       profile,
+      profileStatus,
+      retryProfile,
       currency: profile?.currency || 'USD',
       refreshProfile,
       signOut: () => supabase.auth.signOut(),
     }),
-    [session, loading, profile, refreshProfile],
+    [session, loading, profile, profileStatus, retryProfile, refreshProfile],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

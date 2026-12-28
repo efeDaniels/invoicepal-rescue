@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { AlertCircle, Loader2, X } from 'lucide-react'
+import { AlertCircle, Loader2, WifiOff, X } from 'lucide-react'
 
 const buttonVariants = {
   primary: 'bg-zinc-900 text-white hover:bg-zinc-700 focus-visible:outline-zinc-900',
@@ -65,6 +65,24 @@ export function ErrorBanner({ message }) {
     <div role="alert" className="mb-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
       <span>{message}</span>
+    </div>
+  )
+}
+
+// Shown instead of a screen's content when its data could not be loaded.
+export function LoadError({ message, onRetry, className = '' }) {
+  return (
+    <div role="alert" className={`flex flex-col items-center px-6 py-14 text-center ${className}`}>
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+        <WifiOff className="h-6 w-6" />
+      </div>
+      <h2 className="text-base font-semibold text-zinc-900">We could not load this</h2>
+      <p className="mt-1 max-w-sm text-sm text-zinc-600">{message || 'Something went wrong. Please try again.'}</p>
+      {onRetry && (
+        <Button variant="secondary" className="mt-5" onClick={onRetry}>
+          Try again
+        </Button>
+      )}
     </div>
   )
 }
