@@ -1,0 +1,52 @@
+name: Database backup
+
+# The Supabase free plan has no backups. This job dumps the database every night,
+# encrypts it, and keeps it for 30 days as a workflow artifact.
+#
+# The dump contains customer accounts and invoices, and artifacts of a public repository
+# can be downloaded by other people: the file is therefore encrypted before upload and is
+# useless without BACKUP_PASSPHRASE.
+#
+# Repository secrets needed (Settings -> Secrets and variables -> Actions):
+#   SUPABASE_DB_URL     connection string of the production database (Session pooler URI)
+#   BACKUP_PASSPHRASE   long random passphrase; store a copy in your password manager
+on:
+  schedule:
+    - cron: '17 3 * * *' # every day at 03:17 UTC
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check secrets are set
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          [ -n "$SUPABASE_DB_URL" ] || { echo "::error::SUPABASE_DB_URL secret is missing"; exit 1; }
+          [ "${#BACKUP_PASSPHRASE}" -ge 20 ] || { echo "::error::BACKUP_PASSPHRASE secret is missing or shorter than 20 characters"; exit 1; }
+      - name: Dump the database
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: scripts/backup.sh backup
+      - name: Encrypt
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          tar -czf backup.tar.gz backup
+          gpg --batch --yes --symmetric --cipher-algo AES256 --passphrase "$BACKUP_PASSPHRASE" -o "invoicepal-backup-$(date -u +%Y-%m-%d).tar.gz.gpg" backup.tar.gz
+          rm -rf backup backup.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: invoicepal-backup-${{ github.run_id }}
+          path: invoicepal-backup-*.tar.gz.gpg
+          retention-days: 30
+          if-no-files-found: error
