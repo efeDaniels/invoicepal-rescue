@@ -6,7 +6,7 @@ import { fetchInvoice } from '../lib/api'
 import { displayStatus, friendlyError } from '../lib/format'
 import { useAuth } from '../context/AuthContext'
 import InvoiceDocument from '../components/InvoiceDocument'
-import { Button, buttonClass, Card, EmptyState, ErrorBanner, inputClass, Spinner } from '../components/ui'
+import { Button, buttonClass, Card, EmptyState, ErrorBanner, inputClass, LoadError, Spinner } from '../components/ui'
 
 export default function InvoiceDetail() {
   const { id } = useParams()
@@ -16,10 +16,17 @@ export default function InvoiceDetail() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState('')
   const [copied, setCopied] = useState(false)
+  const [loadFailed, setLoadFailed] = useState(false)
 
   const load = useCallback(async () => {
     const { data, error: err } = await fetchInvoice(id)
-    if (err) setError(friendlyError(err))
+    if (err) {
+      // Could not load is not the same as "does not exist": say which.
+      setError(friendlyError(err))
+      setLoadFailed(true)
+      return
+    }
+    setLoadFailed(false)
     setInvoice(data ?? null)
   }, [id])
 
@@ -45,6 +52,7 @@ export default function InvoiceDetail() {
     else navigate('/invoices')
   }
 
+  if (loadFailed && !invoice) return <LoadError message={error} onRetry={() => { setError(''); setLoadFailed(false); load() }} />
   if (invoice === undefined) return <Spinner />
   if (invoice === null) {
     return (

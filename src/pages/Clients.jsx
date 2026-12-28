@@ -3,7 +3,7 @@ import { Pencil, Plus, Trash2, Users } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { fetchClients } from '../lib/api'
 import { friendlyError } from '../lib/format'
-import { Button, Card, EmptyState, ErrorBanner, Field, inputClass, Modal, PageHeader, Spinner } from '../components/ui'
+import { Button, Card, EmptyState, ErrorBanner, Field, inputClass, LoadError, Modal, PageHeader, Spinner } from '../components/ui'
 
 const emptyClient = { name: '', company: '', email: '', address: '' }
 
@@ -71,7 +71,8 @@ export default function Clients() {
 
   const load = useCallback(async () => {
     const { data, error: err } = await fetchClients()
-    if (err) setError(friendlyError(err))
+    if (err) return setError(friendlyError(err))
+    setError('')
     setClients(data ?? [])
   }, [])
 
@@ -89,6 +90,14 @@ export default function Clients() {
     else load()
   }
 
+  if (error && !clients) {
+    return (
+      <>
+        <PageHeader title="Clients" subtitle="The people and companies you bill." />
+        <LoadError message={error} onRetry={() => { setError(''); load() }} />
+      </>
+    )
+  }
   if (!clients) return <Spinner />
 
   return (

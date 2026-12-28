@@ -71,6 +71,9 @@ export function friendlyError(error) {
   }
   if (error.code === '23514') return 'One of the fields is too long or not valid. Please check what you entered.'
   if (error.code === 'weak_password') return 'Please choose a stronger password: at least 8 characters, with letters and numbers.'
-  if (error.message === 'Failed to fetch') return 'Could not reach the server. Check your internet connection.'
+  // Browsers word a dropped connection differently, and the client library prefixes the error name.
+  const text = `${error.name || ''} ${error.message || ''}`
+  if (/timed? ?out|TimeoutError|AbortError/i.test(text)) return 'The server took too long to answer. Please try again.'
+  if (/Failed to fetch|NetworkError|Load failed|network/i.test(text)) return 'Could not reach the server. Check your internet connection.'
   return error.message || 'Something went wrong. Please try again.'
 }

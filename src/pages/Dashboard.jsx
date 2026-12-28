@@ -4,7 +4,7 @@ import { AlertTriangle, CheckCircle2, Clock, FileText, Plus, Wallet } from 'luci
 import { fetchDashboardStats, fetchRecentInvoices } from '../lib/api'
 import { displayStatus, formatDate, formatMoney, friendlyError, invoiceTotals } from '../lib/format'
 import { useAuth } from '../context/AuthContext'
-import { buttonClass, Card, EmptyState, ErrorBanner, PageHeader, Spinner, StatusBadge } from '../components/ui'
+import { buttonClass, Card, EmptyState, ErrorBanner, LoadError, PageHeader, Spinner, StatusBadge } from '../components/ui'
 
 function StatCard({ label, value, hint, icon: Icon, tone }) {
   return (
@@ -26,17 +26,37 @@ export default function Dashboard() {
   const [invoices, setInvoices] = useState(null)
   const [stats, setStats] = useState(null)
   const [error, setError] = useState('')
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
+    let cancelled = false
     // The totals are added up by the database; only the five newest invoices are downloaded.
     Promise.all([fetchDashboardStats(), fetchRecentInvoices()]).then(([statsRes, recentRes]) => {
+      if (cancelled) return
       const err = statsRes.error || recentRes.error
-      if (err) setError(friendlyError(err))
-      setStats(statsRes.data ?? null)
+      // On failure nothing is filled in: zeros would look like "you have earned nothing".
+      if (err) return setError(friendlyError(err))
+      setStats(statsRes.data)
       setInvoices(recentRes.data ?? [])
     })
-  }, [])
+    return () => {
+      cancelled = true
+    }
+  }, [attempt])
 
+  const retry = () => {
+    setError('')
+    setAttempt((n) => n + 1)
+  }
+
+  if (error && !invoices) {
+    return (
+      <>
+        <PageHeader title="Dashboard" subtitle="How your business is doing right now." />
+        <LoadError message={error} onRetry={retry} />
+      </>
+    )
+  }
   if (!invoices) return <Spinner />
 
   const plural = (n) => `${n} invoice${n === 1 ? '' : 's'}`

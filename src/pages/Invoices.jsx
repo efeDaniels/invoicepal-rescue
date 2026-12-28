@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { FileText, Plus } from 'lucide-react'
 import { fetchInvoicesPage } from '../lib/api'
 import { displayStatus, formatDate, formatMoney, friendlyError, invoiceTotals } from '../lib/format'
-import { Button, buttonClass, Card, EmptyState, ErrorBanner, PageHeader, Spinner, StatusBadge } from '../components/ui'
+import { Button, buttonClass, Card, EmptyState, ErrorBanner, LoadError, PageHeader, Spinner, StatusBadge } from '../components/ui'
 
 const filters = ['all', 'draft', 'sent', 'overdue', 'paid']
 
@@ -18,12 +18,15 @@ export default function Invoices() {
   // Has this account ever created an invoice? Decides between the welcome screen and "no matches".
   const [hasAny, setHasAny] = useState(false)
 
+  const [attempt, setAttempt] = useState(0)
+
   // The list is loaded a page at a time and filtered by the database, so it works for any number of invoices.
   useEffect(() => {
     let cancelled = false
     fetchInvoicesPage(filter, 0).then(({ data, error: err, count }) => {
       if (cancelled) return
-      if (err) setError(friendlyError(err))
+      if (err) return setError(friendlyError(err))
+      setError('')
       setInvoices(data ?? [])
       setTotal(count ?? 0)
       setPage(0)
@@ -32,7 +35,7 @@ export default function Invoices() {
     return () => {
       cancelled = true
     }
-  }, [filter])
+  }, [filter, attempt])
 
   async function loadMore() {
     if (loadingMore) return
@@ -45,6 +48,14 @@ export default function Invoices() {
     setPage(page + 1)
   }
 
+  if (error && !invoices) {
+    return (
+      <>
+        <PageHeader title="Invoices" subtitle="Everything you have billed." />
+        <LoadError message={error} onRetry={() => { setError(''); setAttempt((n) => n + 1) }} />
+      </>
+    )
+  }
   if (!invoices) return <Spinner />
 
   const visible = invoices
