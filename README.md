@@ -56,8 +56,8 @@ turn it back on and set up your own SMTP provider under **Authentication → Ema
 
 ## Going live
 
-1. Build with `npm run build` and deploy the `dist` folder (Vercel and Netlify both work; the
-   rewrite rules they need are already included in `vercel.json` and `public/_redirects`).
+1. Build with `npm run build` and deploy the `dist` folder to a static host. The steps for
+   Cloudflare Pages, and everything else about running the app, are in [RUNBOOK.md](RUNBOOK.md).
 2. Add the two `VITE_…` variables in your host's environment settings.
 3. In Supabase open **Authentication → URL Configuration** and set **Site URL** to your live
    address, so confirmation emails link to the right place.
