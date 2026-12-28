@@ -70,6 +70,12 @@ export default function InvoiceDetail() {
   const status = displayStatus(invoice)
   const shareUrl = invoice.share_token ? `${window.location.origin}/i/${invoice.share_token}` : ''
 
+  function createLink() {
+    // A draft is unfinished by definition: make sure sharing it is deliberate.
+    if (invoice.status === 'draft' && !window.confirm('This invoice is still a draft. Share it with a public link anyway?')) return
+    update('share', { share_token: crypto.randomUUID() })
+  }
+
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(shareUrl)
@@ -150,7 +156,7 @@ export default function InvoiceDetail() {
                 Turn off link
               </Button>
             ) : (
-              <Button variant="secondary" loading={busy === 'share'} onClick={() => update('share', { share_token: crypto.randomUUID() })}>
+              <Button variant="secondary" loading={busy === 'share'} onClick={createLink}>
                 Create link
               </Button>
             )}

@@ -1,0 +1,5 @@
+# Response headers for the static host (Cloudflare Pages and Netlify both read this file).
+
+# Shared invoices must never be indexed by search engines.
+/i/*
+  X-Robots-Tag: noindex, nofollow
