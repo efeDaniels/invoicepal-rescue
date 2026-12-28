@@ -1,28 +1,53 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { FileText, Plus } from 'lucide-react'
-import { fetchInvoices } from '../lib/api'
+import { fetchInvoicesPage } from '../lib/api'
 import { displayStatus, formatDate, formatMoney, friendlyError, invoiceTotals } from '../lib/format'
-import { buttonClass, Card, EmptyState, ErrorBanner, PageHeader, Spinner, StatusBadge } from '../components/ui'
+import { Button, buttonClass, Card, EmptyState, ErrorBanner, PageHeader, Spinner, StatusBadge } from '../components/ui'
 
 const filters = ['all', 'draft', 'sent', 'overdue', 'paid']
 
 export default function Invoices() {
   const navigate = useNavigate()
   const [invoices, setInvoices] = useState(null)
+  const [total, setTotal] = useState(0)
+  const [page, setPage] = useState(0)
   const [error, setError] = useState('')
   const [filter, setFilter] = useState('all')
+  const [loadingMore, setLoadingMore] = useState(false)
+  // Has this account ever created an invoice? Decides between the welcome screen and "no matches".
+  const [hasAny, setHasAny] = useState(false)
 
+  // The list is loaded a page at a time and filtered by the database, so it works for any number of invoices.
   useEffect(() => {
-    fetchInvoices().then(({ data, error: err }) => {
+    let cancelled = false
+    fetchInvoicesPage(filter, 0).then(({ data, error: err, count }) => {
+      if (cancelled) return
       if (err) setError(friendlyError(err))
       setInvoices(data ?? [])
+      setTotal(count ?? 0)
+      setPage(0)
+      if (filter === 'all') setHasAny((count ?? 0) > 0)
     })
-  }, [])
+    return () => {
+      cancelled = true
+    }
+  }, [filter])
+
+  async function loadMore() {
+    if (loadingMore) return
+    setLoadingMore(true)
+    const { data, error: err, count } = await fetchInvoicesPage(filter, page + 1)
+    setLoadingMore(false)
+    if (err) return setError(friendlyError(err))
+    setInvoices((prev) => [...prev, ...(data ?? [])])
+    setTotal(count ?? total)
+    setPage(page + 1)
+  }
 
   if (!invoices) return <Spinner />
 
-  const visible = invoices.filter((invoice) => filter === 'all' || displayStatus(invoice) === filter)
+  const visible = invoices
 
   return (
     <>
@@ -33,7 +58,7 @@ export default function Invoices() {
       </PageHeader>
       <ErrorBanner message={error} />
 
-      {invoices.length === 0 && !error ? (
+      {!hasAny && filter === 'all' && invoices.length === 0 && !error ? (
         <EmptyState icon={FileText} title="No invoices yet" text="Create your first invoice and share it with your client in seconds.">
           <Link to="/invoices/new" className={buttonClass('accent')}>
             <Plus className="h-4 w-4" /> New invoice
@@ -96,6 +121,16 @@ export default function Invoices() {
               </table>
             </div>
           </Card>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-zinc-500">
+            <span>
+              Showing {invoices.length} of {total}
+            </span>
+            {invoices.length < total && (
+              <Button variant="secondary" loading={loadingMore} onClick={loadMore}>
+                Load more
+              </Button>
+            )}
+          </div>
         </>
       )}
     </>
