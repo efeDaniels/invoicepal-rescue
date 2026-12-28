@@ -19,9 +19,14 @@ Simple invoicing for freelancers. Built with React (Vite), Tailwind CSS and Supa
 
 ### 2. Create the database tables
 
-1. In the Supabase dashboard open **SQL Editor** → **New query**.
-2. Open the file `supabase/schema.sql` from this project, copy everything, paste it into the editor and click **Run**.
-3. You should see "Success. No rows returned".
+The database lives in `supabase/migrations/` and is applied with the Supabase CLI:
+
+```bash
+npx supabase link --project-ref <your-project-ref>
+npx supabase db push
+```
+
+Never paste these files into the SQL Editor by hand: `db push` records which migrations have run.
 
 ### 3. Add your keys
 
@@ -33,7 +38,7 @@ Simple invoicing for freelancers. Built with React (Vite), Tailwind CSS and Supa
 
 > **Never** use the `service_role` / secret key in this app. Anything in a `VITE_` variable is
 > visible to every visitor. The anon key is safe to expose because the database rules in
-> `schema.sql` (Row Level Security) make sure each user can only reach their own data.
+> the migrations (Row Level Security) make sure each user can only reach their own data.
 
 ### 4. Run the app
 
@@ -68,7 +73,7 @@ turn it back on and set up your own SMTP provider under **Authentication → Ema
 ## Project structure
 
 ```
-supabase/schema.sql      Database tables, security rules and functions
+supabase/migrations/     Database tables, security rules and functions, one file per change
 src/lib/                 Supabase client, data helpers, formatting and totals
 src/context/             Login state
 src/components/          Layout, shared UI pieces, the printable invoice

@@ -59,7 +59,7 @@ export function friendlyError(error) {
   if (error.code === '23505') return 'That invoice number is already in use. Please choose another one.'
   if (error.code === '23503') return 'This client still has invoices. Delete those invoices first.'
   if (error.code === '42P01' || error.code === 'PGRST205' || error.code === 'PGRST202') {
-    return 'The database is not set up yet. Run supabase/schema.sql in the Supabase SQL Editor (see README).'
+    return 'The database is not set up yet. Apply the migrations in supabase/migrations (see README).'
   }
   if (error.message === 'Failed to fetch') return 'Could not reach the server. Check your internet connection.'
   return error.message || 'Something went wrong. Please try again.'

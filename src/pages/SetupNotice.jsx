@@ -17,7 +17,7 @@ export default function SetupNotice() {
             <code className="rounded bg-zinc-100 px-1.5 py-0.5">VITE_SUPABASE_ANON_KEY</code> from your Supabase project settings.
           </li>
           <li>
-            Run <code className="rounded bg-zinc-100 px-1.5 py-0.5">supabase/schema.sql</code> in the Supabase SQL Editor.
+            Apply the database migrations with <code className="rounded bg-zinc-100 px-1.5 py-0.5">npx supabase db push</code>.
           </li>
           <li>Restart the dev server.</li>
         </ol>

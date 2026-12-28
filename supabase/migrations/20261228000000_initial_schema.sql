@@ -1,6 +1,6 @@
--- InvoicePal database schema
--- Run this whole file once in the Supabase SQL Editor (Dashboard -> SQL Editor -> New query -> Run).
--- It is safe to run again: it only creates things that are missing and replaces policies/functions.
+-- InvoicePal database, first migration: the schema exactly as the app was generated.
+-- Apply with the Supabase CLI ("supabase db push"), never by pasting into the SQL editor.
+-- Every later change to the database is a new file in this folder.
 
 -- ---------------------------------------------------------------------------
 -- Tables
