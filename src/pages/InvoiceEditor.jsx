@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Plus, Trash2, Users } from 'lucide-react'
 import { supabase } from '../lib/supabase'
@@ -28,6 +28,7 @@ export default function InvoiceEditor() {
   const [items, setItems] = useState([newItem()])
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const saving = useRef(false) // set at once, so a second submit in the same instant is ignored
   const [missing, setMissing] = useState(false)
   const [locked, setLocked] = useState(false)
   // An existing invoice keeps the currency it was issued in; a new one uses the account's.
@@ -91,6 +92,7 @@ export default function InvoiceEditor() {
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (saving.current) return
     setError('')
     const cleanItems = items
       .filter((item) => item.description.trim())
@@ -103,6 +105,7 @@ export default function InvoiceEditor() {
     if (cleanItems.length === 0) return setError('Add at least one line item with a description.')
     if (form.due_date < form.issue_date) return setError('The due date cannot be before the issue date.')
 
+    saving.current = true
     setBusy(true)
     // One database call saves the invoice and its line items together (all or nothing).
     const { data: savedId, error: err } = await supabase.rpc('save_invoice', {
@@ -117,6 +120,7 @@ export default function InvoiceEditor() {
       },
       p_items: cleanItems,
     })
+    saving.current = false
     setBusy(false)
     if (err) setError(friendlyError(err))
     else navigate(`/invoices/${savedId}`)

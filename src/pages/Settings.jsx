@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Check } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { CURRENCIES, friendlyError } from '../lib/format'
@@ -11,6 +11,7 @@ export default function Settings() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [saved, setSaved] = useState(false)
+  const saving = useRef(false)
 
   useEffect(() => {
     setForm({
@@ -28,6 +29,8 @@ export default function Settings() {
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (saving.current) return
+    saving.current = true
     setBusy(true)
     setError('')
     const { error: err } = await supabase.from('profiles').upsert({
@@ -38,6 +41,7 @@ export default function Settings() {
       currency: form.currency,
       updated_at: new Date().toISOString(),
     })
+    saving.current = false
     setBusy(false)
     if (err) {
       setError(friendlyError(err))

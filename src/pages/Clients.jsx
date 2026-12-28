@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Pencil, Plus, Trash2, Users } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { fetchClients } from '../lib/api'
@@ -16,10 +16,13 @@ function ClientForm({ client, onClose, onSaved }) {
   })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const saving = useRef(false) // set at once, so a second submit in the same instant is ignored
   const set = (key) => (e) => setForm((prev) => ({ ...prev, [key]: e.target.value }))
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (saving.current) return
+    saving.current = true
     setBusy(true)
     setError('')
     const values = {
@@ -30,6 +33,7 @@ function ClientForm({ client, onClose, onSaved }) {
     }
     const query = client?.id ? supabase.from('clients').update(values).eq('id', client.id) : supabase.from('clients').insert(values)
     const { error: err } = await query
+    saving.current = false
     setBusy(false)
     if (err) setError(friendlyError(err))
     else onSaved()

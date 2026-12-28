@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle2, MailCheck } from 'lucide-react'
 import { supabase } from '../lib/supabase'
@@ -15,14 +15,17 @@ export default function AuthPage({ mode }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [confirmSent, setConfirmSent] = useState(false)
+  const submitting = useRef(false)
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (submitting.current) return
     setError('')
     if (isSignup && password.length < 8) {
       setError('Please use a password with at least 8 characters.')
       return
     }
+    submitting.current = true
     setBusy(true)
     if (isSignup) {
       const { data, error: err } = await supabase.auth.signUp({
@@ -37,6 +40,7 @@ export default function AuthPage({ mode }) {
       const { error: err } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
       if (err) setError(friendlyError(err))
     }
+    submitting.current = false
     setBusy(false)
   }
 
