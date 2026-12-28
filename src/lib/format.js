@@ -69,6 +69,7 @@ export function friendlyError(error) {
   if (error.code === '42P01' || error.code === 'PGRST205' || error.code === 'PGRST202') {
     return 'The database is not set up yet. Apply the migrations in supabase/migrations (see README).'
   }
+  if (error.code === '23514') return 'One of the fields is too long or not valid. Please check what you entered.'
   if (error.code === 'weak_password') return 'Please choose a stronger password: at least 8 characters, with letters and numbers.'
   if (error.message === 'Failed to fetch') return 'Could not reach the server. Check your internet connection.'
   return error.message || 'Something went wrong. Please try again.'

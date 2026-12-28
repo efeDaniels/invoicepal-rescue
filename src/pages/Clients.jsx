@@ -40,16 +40,16 @@ function ClientForm({ client, onClose, onSaved }) {
       <form onSubmit={handleSubmit} className="space-y-4">
         <ErrorBanner message={error} />
         <Field label="Name">
-          <input required autoFocus value={form.name} onChange={set('name')} className={inputClass} placeholder="Jane Cooper" />
+          <input required autoFocus maxLength={200} value={form.name} onChange={set('name')} className={inputClass} placeholder="Jane Cooper" />
         </Field>
         <Field label="Company (optional)">
-          <input value={form.company} onChange={set('company')} className={inputClass} placeholder="Acme Inc." />
+          <input maxLength={200} value={form.company} onChange={set('company')} className={inputClass} placeholder="Acme Inc." />
         </Field>
         <Field label="Email (optional)">
-          <input type="email" value={form.email} onChange={set('email')} className={inputClass} placeholder="jane@acme.com" />
+          <input type="email" maxLength={320} value={form.email} onChange={set('email')} className={inputClass} placeholder="jane@acme.com" />
         </Field>
         <Field label="Address (optional)">
-          <textarea rows={3} value={form.address} onChange={set('address')} className={inputClass} />
+          <textarea rows={3} maxLength={1000} value={form.address} onChange={set('address')} className={inputClass} />
         </Field>
         <div className="flex justify-end gap-2 pt-2">
           <Button variant="secondary" onClick={onClose}>

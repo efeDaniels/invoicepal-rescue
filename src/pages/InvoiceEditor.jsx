@@ -175,7 +175,7 @@ export default function InvoiceEditor() {
             </select>
           </Field>
           <Field label="Invoice number">
-            <input required value={form.number} onChange={set('number')} className={inputClass} />
+            <input required maxLength={50} value={form.number} onChange={set('number')} className={inputClass} />
           </Field>
           <Field label="Issue date">
             <input type="date" required value={form.issue_date} onChange={set('issue_date')} className={inputClass} />
@@ -200,6 +200,7 @@ export default function InvoiceEditor() {
             <div key={item.key} className="grid grid-cols-[1fr_1fr_2.25rem] items-center gap-3 border-b border-zinc-100 pb-3 sm:grid-cols-[1fr_5rem_8rem_8rem_2.25rem] sm:border-0 sm:pb-0">
               <input
                 aria-label="Description"
+                maxLength={1000}
                 value={item.description}
                 onChange={setItem(item.key, 'description')}
                 className={`${inputClass} col-span-3 sm:col-span-1`}
@@ -220,13 +221,13 @@ export default function InvoiceEditor() {
             </div>
           ))}
         </div>
-        <Button variant="secondary" className="mt-4" onClick={() => setItems((prev) => [...prev, newItem()])}>
+        <Button variant="secondary" className="mt-4" disabled={items.length >= 200} onClick={() => setItems((prev) => [...prev, newItem()])}>
           <Plus className="h-4 w-4" /> Add line item
         </Button>
 
         <div className="mt-8 grid gap-6 border-t border-zinc-100 pt-6 sm:grid-cols-2">
           <Field label="Notes (shown on the invoice)">
-            <textarea rows={4} value={form.notes} onChange={set('notes')} className={inputClass} placeholder="Payment details, thank-you note…" />
+            <textarea rows={4} maxLength={5000} value={form.notes} onChange={set('notes')} className={inputClass} placeholder="Payment details, thank-you note…" />
           </Field>
           <div className="space-y-3 text-sm sm:pl-10">
             <div className="flex items-center justify-between text-zinc-600">

@@ -54,13 +54,13 @@ export default function Settings() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <ErrorBanner message={error} />
           <Field label="Your name or business name">
-            <input value={form.business_name} onChange={set('business_name')} className={inputClass} placeholder="Jane Doe Design" />
+            <input maxLength={200} value={form.business_name} onChange={set('business_name')} className={inputClass} placeholder="Jane Doe Design" />
           </Field>
           <Field label="Contact email" hint="Shown on invoices, including public links.">
-            <input type="email" value={form.email} onChange={set('email')} className={inputClass} />
+            <input type="email" maxLength={320} value={form.email} onChange={set('email')} className={inputClass} />
           </Field>
           <Field label="Address">
-            <textarea rows={3} value={form.address} onChange={set('address')} className={inputClass} />
+            <textarea rows={3} maxLength={1000} value={form.address} onChange={set('address')} className={inputClass} />
           </Field>
           <Field label="Currency" hint="Used for new invoices and dashboard totals. Existing invoices keep their currency.">
             <select value={form.currency} onChange={set('currency')} className={inputClass}>
