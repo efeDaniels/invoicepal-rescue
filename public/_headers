@@ -3,3 +3,14 @@
 # Shared invoices must never be indexed by search engines.
 /i/*
   X-Robots-Tag: noindex, nofollow
+
+# Security headers for every page.
+# - Content-Security-Policy: only this site's own scripts run; data may only go to Supabase and Sentry.
+#   'unsafe-inline' is allowed for styles only (the dashboard chart sets bar heights inline).
+# - frame-ancestors / X-Frame-Options: the app cannot be embedded in another site.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co https://*.sentry.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
