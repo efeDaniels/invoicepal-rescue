@@ -118,6 +118,10 @@ The live copy is a demo with one shared login, printed on the case-study page. I
 the way a real product would be:
 
 - **New sign-ups are switched off** in the Supabase dashboard, so the demo login is the only way in.
+- **The login page has a "Use the demo account" button.** It appears only when the build has
+  `VITE_DEMO_EMAIL` and `VITE_DEMO_PASSWORD` set (they are in `.env.hosted`). A normal build has
+  neither and shows no button. Both values are public in the app's JavaScript, so they must only
+  ever name the throwaway demo account.
 - **The demo account resets itself every night.** [demo/demo-reset.sql](demo/demo-reset.sql) is run
   once in the Supabase SQL Editor. It is not a migration and not part of the app. It restores the
   demo password and the invented clients and invoices at 04:00 UTC, because any visitor can change

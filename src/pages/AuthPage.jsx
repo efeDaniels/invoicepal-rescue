@@ -6,6 +6,14 @@ import { friendlyError } from '../lib/format'
 import Logo from '../components/Logo'
 import { Button, ErrorBanner, Field, inputClass } from '../components/ui'
 
+// Set only on the public demo. When both are present the login page offers a one-click demo login.
+// Anything in a VITE_ variable is public, so never put a real account here.
+const demo = {
+  email: import.meta.env.VITE_DEMO_EMAIL,
+  password: import.meta.env.VITE_DEMO_PASSWORD,
+}
+const hasDemo = Boolean(demo.email && demo.password)
+
 const perks = ['Create polished invoices in a minute', 'Share with a link — no PDF attachments', 'See who has paid at a glance']
 
 export default function AuthPage({ mode }) {
@@ -40,6 +48,20 @@ export default function AuthPage({ mode }) {
       const { error: err } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
       if (err) setError(friendlyError(err))
     }
+    submitting.current = false
+    setBusy(false)
+  }
+
+  // Fills the form with the demo account, so the visitor can see what was used, and signs in.
+  async function signInAsDemo() {
+    if (submitting.current) return
+    setError('')
+    setEmail(demo.email)
+    setPassword(demo.password)
+    submitting.current = true
+    setBusy(true)
+    const { error: err } = await supabase.auth.signInWithPassword({ email: demo.email, password: demo.password })
+    if (err) setError(friendlyError(err))
     submitting.current = false
     setBusy(false)
   }
@@ -86,6 +108,16 @@ export default function AuthPage({ mode }) {
               <p className="mt-2 text-sm text-zinc-500">
                 {isSignup ? 'Start sending invoices in minutes.' : 'Log in to manage your invoices.'}
               </p>
+              {hasDemo && !isSignup && (
+                <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+                  <p className="text-sm text-emerald-900">
+                    This is a public demo with invented data. It resets every night.
+                  </p>
+                  <Button type="button" onClick={signInAsDemo} disabled={busy} className="mt-3 w-full py-2.5">
+                    Use the demo account
+                  </Button>
+                </div>
+              )}
               <form onSubmit={handleSubmit} className="mt-8 space-y-4">
                 <ErrorBanner message={error} />
                 <Field label="Email">
