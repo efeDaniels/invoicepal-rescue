@@ -2,7 +2,7 @@
 (function () {
   var root = document.documentElement
   var saved = null
-  try { saved = localStorage.getItem('theme') } catch (e) { /* private mode */ }
+  try { saved = localStorage.getItem('theme') } catch { /* private mode */ }
   if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved)
 
   function current() {
@@ -17,7 +17,7 @@
     button.addEventListener('click', function () {
       var next = current() === 'dark' ? 'light' : 'dark'
       root.setAttribute('data-theme', next)
-      try { localStorage.setItem('theme', next) } catch (e) { /* private mode */ }
+      try { localStorage.setItem('theme', next) } catch { /* private mode */ }
       label()
     })
   })

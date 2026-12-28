@@ -22,7 +22,12 @@ export default [
   },
   { rules: { 'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^_' }] } },
   {
-    files: ['tests/**/*.js', 'scripts/**/*.mjs', '*.config.js'],
+    files: ['tests/**/*.js', 'scripts/**/*.mjs', '*.config.js', 'case-study/serve.mjs'],
     languageOptions: { globals: globals.node },
+  },
+  {
+    // The case-study page's one script is a plain browser script, not a module.
+    files: ['case-study/theme.js'],
+    languageOptions: { globals: globals.browser, sourceType: 'script' },
   },
 ]
