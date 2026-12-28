@@ -41,7 +41,8 @@ export default function InvoiceDocument({ invoice, client, business, items, curr
         </div>
       </div>
 
-      <div className="mt-10 overflow-x-auto">
+      {/* Scrolls sideways on a phone, so it must be reachable by keyboard too. */}
+      <div className="mt-10 overflow-x-auto" tabIndex={0} role="region" aria-label="Line items">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-zinc-200 text-xs tracking-wide text-zinc-500 uppercase">
             <tr>

@@ -17,6 +17,9 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen md:flex">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-zinc-900 focus:shadow-lg focus:ring-2 focus:ring-emerald-700">
+        Skip to content
+      </a>
       {/* Sidebar (desktop) */}
       <aside className="fixed inset-y-0 hidden w-60 flex-col border-r border-zinc-200 bg-white px-4 py-6 md:flex print:hidden">
         <Logo className="px-2" />
@@ -60,7 +63,7 @@ export default function Layout() {
         </button>
       </header>
 
-      <main className="flex-1 px-4 pt-6 pb-24 md:ml-60 md:px-10 md:py-10 print:m-0 print:p-0">
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none px-4 pt-6 pb-24 md:ml-60 md:px-10 md:py-10 print:m-0 print:p-0">
         <div className="mx-auto max-w-5xl">
           {/* Keeps the sidebar on screen while the next page's code loads. */}
           <Suspense fallback={<Spinner />}>

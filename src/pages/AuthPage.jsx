@@ -45,7 +45,7 @@ export default function AuthPage({ mode }) {
   }
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
+    <main className="grid min-h-screen lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-zinc-950 p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-emerald-500/30 blur-3xl" />
         <div className="pointer-events-none absolute right-0 bottom-0 h-80 w-80 rounded-full bg-teal-400/20 blur-3xl" />
@@ -122,6 +122,6 @@ export default function AuthPage({ mode }) {
           )}
         </div>
       </div>
-    </div>
+    </main>
   )
 }

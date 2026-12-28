@@ -44,7 +44,7 @@ export default function PublicInvoice() {
   }, [token, attempt])
 
   return (
-    <div className="mx-auto min-h-screen max-w-3xl px-4 py-8 sm:py-12 print:p-0">
+    <main className="mx-auto min-h-screen max-w-3xl px-4 py-8 sm:py-12 print:p-0">
       <div className="mb-6 flex items-center justify-between print:hidden">
         <Logo />
         {invoice && (
@@ -71,6 +71,6 @@ export default function PublicInvoice() {
       )}
 
       <p className="mt-8 text-center text-xs text-zinc-500 print:hidden">Sent with InvoicePal</p>
-    </div>
+    </main>
   )
 }
