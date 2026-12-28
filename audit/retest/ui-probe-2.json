@@ -1,0 +1,62 @@
+{
+  "offlineDashboard": {
+    "secondsUntilAnyMessage": 7,
+    "waitedSeconds": 7,
+    "requestAttempts": 4,
+    "final": {
+      "alert": "We could not load this\n\nYour account settings could not be loaded. Check your connection and try again.\n\nTry again",
+      "spinner": false,
+      "main": "We could not load this Your account settings could not be loaded. Check your connection and try again. Try again"
+    }
+  },
+  "server500Invoices": {
+    "secondsUntilAnyMessage": 8,
+    "waitedSeconds": 8,
+    "requestAttempts": 4,
+    "final": {
+      "alert": "We could not load this\n\nCould not reach the server. Check your internet connection.\n\nTry again",
+      "spinner": false,
+      "main": "Invoices Everything you have billed. We could not load this Could not reach the server. Check your internet connection. Try again"
+    }
+  },
+  "profileFails": {
+    "secondsUntilAnyMessage": 8,
+    "waitedSeconds": 8,
+    "requestAttempts": 4,
+    "final": {
+      "alert": "We could not load this\n\nYour account settings could not be loaded. Check your connection and try again.\n\nTry again",
+      "spinner": false,
+      "main": "We could not load this Your account settings could not be loaded. Check your connection and try again. Try again"
+    }
+  },
+  "heavyAccountDashboard": {
+    "seconds": "1.0",
+    "invoiceRequests": [
+      {
+        "url": "invoices?select=*,clients(name,company),invoice_items(quantity,unit_price)&order=created_a",
+        "kB": 3
+      }
+    ],
+    "totalPaidShown": [
+      "$0.00",
+      "0 invoices awaiting payment",
+      "$0.00",
+      "0 invoices past due",
+      "$100,500.00",
+      "1 draft not sent yet",
+      "$100,500.00",
+      "1005 invoices paid"
+    ]
+  },
+  "roundingOnScreen": {
+    "quantity": "0.25",
+    "price": "19.90",
+    "exact": "4.98",
+    "shown": [
+      "$4.98",
+      "$4.98",
+      "$0.00",
+      "$4.98"
+    ]
+  }
+}

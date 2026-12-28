@@ -1,0 +1,1 @@
+{"invoice":"INV-0004","isDraft":true,"question":"This invoice is still a draft. Share it with a public link anyway?","timesAsked":2,"sharedAfterCancel":false,"sharedAfterOk":true,"linkLeftOn":false}

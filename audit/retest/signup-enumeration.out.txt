@@ -1,0 +1,8 @@
+== email confirmation ON
+existing address: error: user_already_exists User already registered
+new address:      ok, session: no, user returned: yes
+DIFFERENT answers: an outsider can tell
+== email confirmation OFF (local default)
+existing address: error: user_already_exists User already registered
+new address:      ok, session: yes, user returned: yes
+DIFFERENT answers: an outsider can tell

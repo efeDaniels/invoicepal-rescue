@@ -50,7 +50,9 @@ If the project is new, update `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` o
 
 It was run on 28 December 2026 and passed: 21 accounts, 22 clients, 42 invoices and 47 line items came back identical, and a restored account could log in with its old password. Output: [backup-drill-2026-12-28.txt](backup-drill-2026-12-28.txt).
 
-Run the drill again after any change to the database structure, and once a quarter against a real nightly backup.
+It was run again later the same day, after more database rules had been added, and **failed**: a restore re-inserts every row, and an older row no longer passed a rule that only applies to new rows. `scripts/restore.sh` now sets those rules aside while loading and puts them back unchanged. The repeat run passed with 193 accounts, 106 clients, 9,348 invoices and 14,950 line items identical. Output: [backup-drill-2026-12-28-retest.txt](backup-drill-2026-12-28-retest.txt).
+
+Run the drill again after every change to the database structure, and once a quarter against a real nightly backup.
 
 ## Not covered
 

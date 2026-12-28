@@ -1,0 +1,4 @@
+authenticated | clients | DELETE,INSERT,SELECT,UPDATE
+authenticated | invoice_items | DELETE,INSERT,SELECT,UPDATE
+authenticated | invoices | DELETE,INSERT,SELECT,UPDATE
+authenticated | profiles | DELETE,INSERT,SELECT,UPDATE

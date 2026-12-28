@@ -1,0 +1,166 @@
+[
+  {
+    "page": "dashboard",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "fcp_ms": 202,
+    "lcp_ms": 569,
+    "tbt_ms": 0,
+    "cls": 0,
+    "transfer_kb": 165,
+    "requests": 10,
+    "finalUrl": "http://localhost:4374/",
+    "failedA11y": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
+    "failedSEO": []
+  },
+  {
+    "page": "dashboard",
+    "form": "mobile",
+    "performance": 98,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "fcp_ms": 752,
+    "lcp_ms": 2414,
+    "tbt_ms": 0,
+    "cls": 0,
+    "transfer_kb": 165,
+    "requests": 10,
+    "finalUrl": "http://localhost:4374/",
+    "failedA11y": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
+    "failedSEO": []
+  },
+  {
+    "page": "invoices",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "fcp_ms": 202,
+    "lcp_ms": 564,
+    "tbt_ms": 0,
+    "cls": 0,
+    "transfer_kb": 164,
+    "requests": 8,
+    "finalUrl": "http://localhost:4374/invoices",
+    "failedA11y": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
+    "failedSEO": []
+  },
+  {
+    "page": "invoices",
+    "form": "mobile",
+    "performance": 98,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "fcp_ms": 752,
+    "lcp_ms": 2404,
+    "tbt_ms": 0,
+    "cls": 0,
+    "transfer_kb": 164,
+    "requests": 8,
+    "finalUrl": "http://localhost:4374/invoices",
+    "failedA11y": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
+    "failedSEO": []
+  },
+  {
+    "page": "public-invoice",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "fcp_ms": 202,
+    "lcp_ms": 525,
+    "tbt_ms": 0,
+    "cls": 0.008,
+    "transfer_kb": 161,
+    "requests": 6,
+    "finalUrl": "http://localhost:4374/i/833f8ed9-6806-43fd-993e-29d6e21e249e",
+    "failedA11y": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
+    "failedSEO": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "page": "public-invoice",
+    "form": "mobile",
+    "performance": 99,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "fcp_ms": 752,
+    "lcp_ms": 2254,
+    "tbt_ms": 0,
+    "cls": 0.015,
+    "transfer_kb": 161,
+    "requests": 6,
+    "finalUrl": "http://localhost:4374/i/833f8ed9-6806-43fd-993e-29d6e21e249e",
+    "failedA11y": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
+    "failedSEO": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "page": "login",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "fcp_ms": 201,
+    "lcp_ms": 201,
+    "tbt_ms": 0,
+    "cls": 0,
+    "transfer_kb": 160,
+    "requests": 4,
+    "finalUrl": "http://localhost:4374/login",
+    "failedA11y": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
+    "failedSEO": []
+  },
+  {
+    "page": "login",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "fcp_ms": 752,
+    "lcp_ms": 752,
+    "tbt_ms": 0,
+    "cls": 0,
+    "transfer_kb": 160,
+    "requests": 4,
+    "finalUrl": "http://localhost:4374/login",
+    "failedA11y": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
+    "failedSEO": []
+  }
+]

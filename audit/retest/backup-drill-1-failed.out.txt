@@ -1,0 +1,17 @@
+== 1. Fingerprint before
+auth.users      193 rows  e25397582c690df96def9dd820ba7f38
+profiles        39 rows  98cb9f892610102b9f2b4d899a14ce0b
+clients         106 rows  7376afe71d1515ee953d3bca4d11014d
+invoices        9348 rows  1fcb9a0328c6f14b1b7c5b55da3e9e12
+invoice_items   14950 rows  e74e1f34dd0fef167b7e41c675407389
+== 2. Back up
+Backup written to backups/drill-2026-12-28T115049Z
+  4161143 bytes  data.sql
+  297 bytes  roles.sql
+  22880 bytes  schema.sql
+== 3. Wipe and rebuild from migrations
+rows in users + invoices after wipe: 0
+== 4. Restore
+psql:/backup/data.sql:2131: ERROR:  new row for relation "clients" violates check constraint "clients_email_format"
+DETAIL:  Failing row contains (1ff2e402-f7ec-4cad-9d8a-5d1fd81dffb9, 26f5d9a9-0c88-4c05-8aa7-f2e2067ef1b1, Bad Email, null, not an email, null, 2026-12-28 11:26:27.890583+00).
+CONTEXT:  COPY clients, line 78: "1ff2e402-f7ec-4cad-9d8a-5d1fd81dffb9	26f5d9a9-0c88-4c05-8aa7-f2e2067ef1b1	Bad Email	\N	not an email	..."

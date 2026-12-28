@@ -1,0 +1,20 @@
+import puppeteer from 'puppeteer-core'
+const base = process.argv[2]
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' })
+const page = await browser.newPage(); await page.setViewport({ width: 1280, height: 800 })
+let answer = false; const asked = []
+page.on('dialog', (d) => { asked.push(d.message()); answer ? d.accept() : d.dismiss() })
+await page.goto(`${base}/login`, { waitUntil: 'networkidle0' })
+await page.type('input[type=email]', 'alice@example.com'); await page.type('input[type=password]', 'local-demo-alice-1'); await page.click('button[type=submit]')
+await page.waitForFunction(() => document.body.innerText.includes('Outstanding'), { timeout: 15000 })
+await page.goto(`${base}/invoices`, { waitUntil: 'networkidle0' })
+await page.evaluate(() => [...document.querySelectorAll('main a')].find((a) => a.innerText === 'INV-0004').click()); await page.waitForNetworkIdle(); await sleep(300)
+const click = (t) => page.evaluate((t) => [...document.querySelectorAll('button')].find((b) => b.innerText.includes(t)).click(), t)
+const has = (t) => page.evaluate((t) => [...document.querySelectorAll('button')].some((b) => b.innerText.includes(t)), t)
+const status = await page.evaluate(() => document.body.innerText.includes('Draft'))
+await click('Create link'); await sleep(1200); const afterCancel = await has('Turn off link')
+answer = true; await click('Create link'); await sleep(1500); const afterOk = await has('Turn off link')
+await click('Turn off link'); await sleep(1200)
+console.log(JSON.stringify({ invoice: 'INV-0004', isDraft: status, question: asked[0], timesAsked: asked.length, sharedAfterCancel: afterCancel, sharedAfterOk: afterOk, linkLeftOn: await has('Turn off link') }))
+await browser.close()

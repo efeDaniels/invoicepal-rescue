@@ -73,7 +73,7 @@ same values for local development.
 |---|---|---|
 | Authentication → URL Configuration → Site URL | the live address | links in emails |
 | … → Redirect URLs | `https://<site>/reset-password` | password reset (SEC-01) |
-| Authentication → Sign In / Providers → Email → Confirm email | **On** | also stops sign-up revealing who has an account (SEC-05) |
+| Authentication → Sign In / Providers → Email → Confirm email | **On** | proves each address belongs to the person. Tested locally: it does **not** stop sign-up revealing who has an account (SEC-05) |
 | … → Minimum password length | 8 | SEC-02 |
 | … → Password requirements | letters and digits | SEC-02 |
 | Authentication → Emails → SMTP | your own provider | the built-in sender allows 2 emails an hour, to team members only |
@@ -104,10 +104,12 @@ GitHub Actions on every push.
 
 Full procedure and the record of the test restore: [docs/backup-and-restore.md](docs/backup-and-restore.md).
 In short: a nightly GitHub Actions job saves an encrypted copy for 30 days; `scripts/restore.sh`
-puts one back. The restore was run once on 2026-12-28 against the local database and every row
-count and checksum matched ([record](docs/backup-drill-2026-12-28.txt)).
+puts one back. The restore drill was last run on 2026-12-28 against the local database and every
+row count and checksum matched ([record](docs/backup-drill-2026-12-28-retest.txt)).
 
-Run a restore drill again after any large schema change, and at least twice a year.
+**Run the drill (`scripts/backup-drill.sh`) after every database migration**, and at least twice a
+year. This is not a formality: a migration added during the repair broke restoring, and only the
+next drill showed it.
 
 ## 7. Roll back
 

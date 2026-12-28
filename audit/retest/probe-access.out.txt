@@ -1,0 +1,78 @@
+BLOCKED  anon-read-profiles             Visitor reads table profiles
+         -> error 42501: permission denied for table profiles
+BLOCKED  anon-read-clients              Visitor reads table clients
+         -> error 42501: permission denied for table clients
+BLOCKED  anon-read-invoices             Visitor reads table invoices
+         -> error 42501: permission denied for table invoices
+BLOCKED  anon-read-invoice_items        Visitor reads table invoice_items
+         -> error 42501: permission denied for table invoice_items
+BLOCKED  anon-insert-client             Visitor inserts a client into Alice's account
+         -> error 42501: permission denied for table clients
+BLOCKED  anon-save-invoice              Visitor calls save_invoice on Alice's invoice
+         -> error 42501: permission denied for function save_invoice
+BLOCKED  anon-random-token              Visitor opens a share link with a random token
+         -> undefined
+BLOCKED  anon-null-token                Visitor calls the share function with an empty token
+         -> undefined
+BLOCKED  bob-read-invoice               Bob reads Alice's invoice by its id
+         -> 0 rows
+BLOCKED  bob-list-invoices              Bob lists all invoices (should only see his own)
+         -> 2 rows, all his own: true
+BLOCKED  bob-read-client                Bob reads Alice's client by its id
+         -> 0 rows
+BLOCKED  bob-read-items                 Bob reads the line items of Alice's invoice
+         -> 0 rows
+BLOCKED  bob-read-profile               Bob reads Alice's business profile
+         -> 0 rows
+BLOCKED  bob-read-embedded              Bob reads Alice's invoice through a joined query
+         -> 0 rows
+BLOCKED  bob-update-invoice             Bob changes Alice's invoice
+         -> 0 rows
+BLOCKED  bob-delete-invoice             Bob deletes Alice's invoice
+         -> 0 rows
+BLOCKED  bob-update-item                Bob changes a price on Alice's invoice
+         -> 0 rows
+BLOCKED  bob-delete-items               Bob deletes Alice's line items
+         -> 0 rows
+BLOCKED  bob-insert-item                Bob adds a line item to Alice's invoice
+         -> error 42501: new row violates row-level security policy for table "invoice_items"
+BLOCKED  bob-update-client              Bob changes Alice's client
+         -> 0 rows
+BLOCKED  bob-delete-client              Bob deletes Alice's client
+         -> 0 rows
+BLOCKED  bob-update-profile             Bob changes Alice's business profile
+         -> 0 rows
+BLOCKED  bob-upsert-profile             Bob overwrites Alice's profile with an upsert
+         -> error 42501: new row violates row-level security policy for table "profiles"
+BLOCKED  bob-insert-client-as-alice     Bob creates a client inside Alice's account
+         -> error 42501: new row violates row-level security policy for table "clients"
+BLOCKED  bob-insert-invoice-as-alice    Bob creates an invoice inside Alice's account
+         -> error 42501: new row violates row-level security policy for table "invoices"
+BLOCKED  bob-invoice-alice-client       Bob creates his own invoice pointing at Alice's client
+         -> error 42501: new row violates row-level security policy for table "invoices"
+BLOCKED  bob-repoint-client             Bob re-points his invoice at Alice's client
+         -> error 42501: new row violates row-level security policy for table "invoices"
+BLOCKED  bob-give-invoice               Bob moves his invoice into Alice's account
+         -> error 42501: new row violates row-level security policy for table "invoices"
+BLOCKED  bob-move-item                  Bob moves his line item onto Alice's invoice
+         -> error 42501: new row violates row-level security policy for table "invoice_items"
+BLOCKED  bob-save-invoice               Bob overwrites Alice's invoice through save_invoice
+         -> error: Add at least one line item.
+BLOCKED  bob-save-invoice-alice-client  Bob creates an invoice for Alice's client through save_invoice
+         -> error: Add at least one line item.
+BLOCKED  bob-reuse-token                Bob sets his share token to Alice's token
+         -> error 23505: duplicate key value violates unique constraint "invoices_share_token_key"
+BLOCKED  share-works                    Visitor opens a valid share link (expected to work)
+         -> fields returned: business,client,currency,due_date,issue_date,items,notes,number,status,tax_rate
+BLOCKED  share-no-ids                   Share link response contains no internal ids
+         -> user id / invoice id / client id present: false / false / false
+BLOCKED  share-off                      Old link stops working after "Turn off link"
+         -> while on: visible, after off: hidden
+ALLOWED  share-draft                    A DRAFT invoice can be shared publicly
+         -> draft INV-0004 was visible while its link was on: true
+ALLOWED  alice-unchanged                Alice's invoices are byte-for-byte unchanged after all attacks
+         -> DIFFERENT
+BLOCKED  alice-clients-unchanged        Alice's clients are unchanged
+         -> 3 clients
+
+38 checks, 36 blocked/ok, 2 allowed: share-draft, alice-unchanged

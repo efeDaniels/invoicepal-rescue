@@ -10,13 +10,14 @@ partly done, or could not be confirmed yet. Finding numbers refer to [AUDIT.md](
 | SEC-03 size limits | Every text field and the number of items per invoice now have a limit in the database | One account can still create an unlimited number of clients and invoices | A fair quota is a product decision (it is usually tied to a pricing plan), not a repair |
 | SEC-04 share links | Search engines are told not to index them; sharing a draft asks for confirmation | Links never expire; they stop working only when the owner disables them | Expiry changes how the product works for the owner's clients; needs the owner's decision |
 | DATA-03 paid invoices | A paid invoice cannot be edited or deleted | It still shows the client's and the business's **current** name and address, so changing those changes how an old invoice reads | Freezing them means copying those details onto each invoice, a change to the data model and every screen that shows an invoice |
-| PERF-01 bundle size | Each screen's code now loads on demand | The main file went from 531 kB to 499 kB, not the large drop the audit hoped for | The rest is React, the router and the Supabase client, which every screen needs. Lighthouse performance was already 98 to 100 |
 | DATA-06 deleting and leaving | A tested data-export query and a written account-deletion procedure | No undo for a deleted invoice or client; no self-service export or account deletion | These are new features, not repairs |
 
 ## Not fixed
 
 | Item | Why |
 |---|---|
+| PERF-01: one large JavaScript file | The change made (load each screen's code on demand) cut the main file from 531 kB to 500 kB but made every page paint later, by up to 1.2 s on the simulated phone login page, because the browser now makes a second round of requests. Measured in [RETEST.md](RETEST.md). Most of the file is React, the router and the Supabase client, which every screen needs |
+| SEC-05: sign-up reveals whether an address has an account | The planned fix, switching email confirmation on, was tested and does not change the answer. A real fix needs sign-up to go through a server function that answers the same either way |
 | CODE-01: no TypeScript | Converting is a rewrite of every file. A linter was added instead |
 | CODE-02: each page repeats the same load-and-show-error code | Small, clear, and working. Merging it would touch every page for no user benefit |
 | Totals across currencies | The dashboard adds up invoices in the account's currency only and says how many others it left out. Converting currencies needs exchange rates and a decision on which date's rate to use |
@@ -29,7 +30,6 @@ Nothing is hosted yet, so these cannot be called fixed until they are checked on
 
 | Finding | Waiting for |
 |---|---|
-| SEC-05 sign-up reveals who has an account | "Confirm email" switched on in the hosted Supabase project |
 | SEC-02 password rules | The same two settings applied in the hosted project (they are enforced locally and tested) |
 | SEC-06 security headers, SEC-04 `X-Robots-Tag` | A deploy to Cloudflare Pages, then the `curl -I` checks in the runbook |
 | OPS-02 error tracking and uptime checks | A Sentry project and an UptimeRobot monitor; the daily health-check job needs the hosted address |

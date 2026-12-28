@@ -1,0 +1,4 @@
+adding a line to a paid invoice: refused (This invoice is paid and can no longer be changed. Mark it as unpaid first.)
+bulk invoices given a 100.00 line: 1005
+old method (download everything, add up in the browser): received 1000 rows, total paid 100000.00
+new method (dashboard_stats): paid_count 1005, paid_total 100500.00

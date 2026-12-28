@@ -47,6 +47,8 @@ The public invoice's SEO score of 54 is intended: the page asks search engines n
 | JavaScript (one file) | 531.1 kB | 151.0 kB |
 | CSS | 29.2 kB | 6.2 kB |
 
+_Correction, added at the re-test: rebuilding the `before-v1` tag gives 153.0 kB gzipped for the JavaScript and 28.9 kB for the CSS. [RETEST.md](RETEST.md) uses those figures._
+
 | Other baselines | Value |
 |---|---|
 | Automated tests | 0 |

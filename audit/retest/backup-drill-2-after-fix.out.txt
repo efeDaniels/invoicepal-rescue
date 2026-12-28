@@ -1,0 +1,27 @@
+== 1. Fingerprint before
+auth.users      193 rows  e25397582c690df96def9dd820ba7f38
+profiles        39 rows  98cb9f892610102b9f2b4d899a14ce0b
+clients         106 rows  7376afe71d1515ee953d3bca4d11014d
+invoices        9348 rows  1fcb9a0328c6f14b1b7c5b55da3e9e12
+invoice_items   14950 rows  e74e1f34dd0fef167b7e41c675407389
+== 2. Back up
+Backup written to backups/drill-2026-12-28T115134Z
+  4161143 bytes  data.sql
+  297 bytes  roles.sql
+  22880 bytes  schema.sql
+== 3. Wipe and rebuild from migrations
+rows in users + invoices after wipe: 0
+== 4. Restore
+Restored. Row counts now:
+users 193
+clients 106
+invoices 9348
+invoice_items 14950
+profiles 39
+== 5. Fingerprint after
+auth.users      193 rows  e25397582c690df96def9dd820ba7f38
+profiles        39 rows  98cb9f892610102b9f2b4d899a14ce0b
+clients         106 rows  7376afe71d1515ee953d3bca4d11014d
+invoices        9348 rows  1fcb9a0328c6f14b1b7c5b55da3e9e12
+invoice_items   14950 rows  e74e1f34dd0fef167b7e41c675407389
+RESULT: PASS - restored data is identical to the original

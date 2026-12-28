@@ -1,0 +1,302 @@
+{
+  "axe": {
+    "dashboard-desktop": [],
+    "invoices-desktop": [],
+    "invoice-detail-desktop": [],
+    "invoice-paid-desktop": [],
+    "invoice-new-desktop": [],
+    "invoice-edit-desktop": [],
+    "clients-desktop": [],
+    "settings-desktop": [],
+    "client-modal-desktop": [],
+    "dashboard-phone": [],
+    "invoices-phone": [],
+    "invoice-detail-phone": [],
+    "invoice-paid-phone": [],
+    "invoice-new-phone": [],
+    "invoice-edit-phone": [],
+    "clients-phone": [],
+    "settings-phone": [],
+    "public-invoice-phone": [],
+    "public-invoice-desktop": [],
+    "login-desktop": [],
+    "login-phone": []
+  },
+  "layout": {
+    "dashboard-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 8
+    },
+    "invoices-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 17
+    },
+    "invoice-detail-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 14
+    },
+    "invoice-paid-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 10
+    },
+    "invoice-new-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 11
+    },
+    "invoice-edit-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 12
+    },
+    "clients-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 13
+    },
+    "settings-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 7
+    },
+    "client-modal-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 16
+    },
+    "dashboard-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 4
+    },
+    "invoices-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 13
+    },
+    "invoice-detail-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 10
+    },
+    "invoice-paid-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 6
+    },
+    "invoice-new-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 7
+    },
+    "invoice-edit-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 8
+    },
+    "clients-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 9
+    },
+    "settings-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Skip to content\" 1x1"
+      ],
+      "linksButtonsUnder44pxTall": 3
+    },
+    "public-invoice-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [],
+      "linksButtonsUnder44pxTall": 1
+    },
+    "public-invoice-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [],
+      "linksButtonsUnder44pxTall": 1
+    },
+    "login-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [],
+      "linksButtonsUnder44pxTall": 3
+    },
+    "login-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [],
+      "linksButtonsUnder44pxTall": 3
+    }
+  },
+  "keyboardModal": {
+    "tabStops": [
+      "in  input:Acme Inc.",
+      "in  input:jane@acme.com",
+      "in  textarea:",
+      "in  button:Cancel",
+      "in  button:Save client",
+      "in  button:Close",
+      "in  input:Jane Cooper",
+      "in  input:Acme Inc.",
+      "in  input:jane@acme.com",
+      "in  textarea:",
+      "in  button:Cancel",
+      "in  button:Save client"
+    ],
+    "escapedDialog": false,
+    "dialogClosedOnEsc": true,
+    "focusAfterClose": "body:Skip to content\nInvo"
+  },
+  "keyboardInvoices": [
+    "a:Skip to content|outline:auto 1px|shadow:yes",
+    "a:Dashboard|outline:auto 1px|shadow:none",
+    "a:Invoices|outline:auto 1px|shadow:none",
+    "a:Clients|outline:auto 1px|shadow:none",
+    "a:Settings|outline:auto 1px|shadow:none",
+    "button:Sign out|outline:auto 1px|shadow:none",
+    "a:New invoice|outline:solid 2px|shadow:none",
+    "button:All|outline:auto 1px|shadow:none",
+    "button:Draft|outline:auto 1px|shadow:none",
+    "button:Sent|outline:auto 1px|shadow:none",
+    "button:Overdue|outline:auto 1px|shadow:none",
+    "button:Paid|outline:auto 1px|shadow:none",
+    "a:INV-0005|outline:auto 1px|shadow:none",
+    "a:INV-0004|outline:auto 1px|shadow:none"
+  ],
+  "skipLink": true,
+  "signupShortPassword": "Please use a password with at least 8 characters.",
+  "loginWrongPassword": "Invalid login credentials",
+  "forgotPasswordLink": true,
+  "unknownShareLink": "InvoicePal This invoice isn't available The link may be wrong, or the sender has turned sharing off. Sent with InvoicePal",
+  "signedOutRedirect": "/login",
+  "failProfileOnly": {
+    "alert": null,
+    "spinner": true,
+    "main": ""
+  },
+  "failAllOffline": {
+    "alert": null,
+    "spinner": true,
+    "main": ""
+  },
+  "failServer500": {
+    "alert": null,
+    "spinner": true,
+    "main": ""
+  },
+  "failHang": {
+    "alert": "We could not load this\n\nThe server took too long to answer. Please try again.\n\nTry again",
+    "spinner": false,
+    "main": "Dashboard How your business is doing right now. We could not load this The server took too long to answer. Please try again. Try again"
+  },
+  "failPublicLinkOffline": "InvoicePal We could not load this Could not reach the server. Check your internet connection. Try again Sent with InvoicePal",
+  "failSaveOffline": {
+    "alert": "Could not reach the server. Check your internet connection.",
+    "spinner": false,
+    "main": "Back New invoice Cancel Save invoice Could not reach the server. Check your internet connection. Client Select a client… Hana Suzuki — Lumen Health Marcus Lindqvist — Fjord Freight Invoice number Issue date Due date Line",
+    "formKept": "Offline test line"
+  },
+  "doubleClickClient": {
+    "clientsCreated": 1
+  },
+  "sameInstantSubmitClient": {
+    "clientsCreated": 1
+  },
+  "scriptInjection": {
+    "clients": false,
+    "invoices": false,
+    "detail": false,
+    "edit": false,
+    "public": false,
+    "dashboard": false
+  },
+  "currencySwitch": {
+    "invoice": "INV-0001",
+    "publicTotalBefore": "$7,400.00",
+    "publicTotalAfterChangingSettingsToJPY": "$7,400.00",
+    "restoredTo": "$7,400.00"
+  },
+  "paidInvoiceActions": [
+    "Invoices",
+    "Mark as unpaid",
+    "Print / PDF",
+    "Create link"
+  ]
+}

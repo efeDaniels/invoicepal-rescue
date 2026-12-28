@@ -1,0 +1,62 @@
+ ✓ tests/dashboard.test.js > dashboard totals > are all zero for a new account
+ ✓ tests/dashboard.test.js > dashboard totals > agree to the cent with the totals shown on each invoice
+ ✓ tests/dashboard.test.js > dashboard totals > count overdue, drafts, paid this month and other currencies correctly
+ ✓ tests/dashboard.test.js > dashboard totals > include every invoice in an account with more than 1,000 (the old limit)
+ ✓ tests/dashboard.test.js > dashboard totals > filter the invoice list on the server
+ ✓ tests/dashboard.test.js > dashboard totals > never include another account's invoices
+ ✓ tests/password-reset.test.js > password reset > lets a user set a new password from the emailed link
+ ✓ tests/password-reset.test.js > password reset > gives the same answer for an address with no account
+ ✓ tests/password-reset.test.js > password reset > cannot reuse a reset link
+ ✓ tests/money.test.js > line totals > rounds a half cent up (REL-01: 0.25 x 19.90 was 4.97)
+ ✓ tests/money.test.js > line totals > handles the classic floating-point traps
+ ✓ tests/money.test.js > line totals > treats blank or invalid input as zero
+ ✓ tests/money.test.js > line totals > matches exact arithmetic for every quantity up to 3.00 and price up to 200.00
+ ✓ tests/money.test.js > line totals > stays exact for very large amounts
+ ✓ tests/money.test.js > invoice totals > adds lines and tax to the cent
+ ✓ tests/money.test.js > invoice totals > fixes the multi-line cases the audit found wrong
+ ✓ tests/money.test.js > invoice totals > copes with no items and no tax rate
+ ✓ tests/access.test.js > a visitor with no account > cannot read table profiles
+ ✓ tests/access.test.js > a visitor with no account > cannot read table clients
+ ✓ tests/access.test.js > a visitor with no account > cannot read table invoices
+ ✓ tests/access.test.js > a visitor with no account > cannot read table invoice_items
+ ✓ tests/access.test.js > a visitor with no account > cannot write into an account
+ ✓ tests/access.test.js > a visitor with no account > cannot call save_invoice
+ ✓ tests/access.test.js > a visitor with no account > gets nothing from the share function for an unknown or empty token
+ ✓ tests/access.test.js > another signed-in customer > sees only their own rows when listing
+ ✓ tests/access.test.js > another signed-in customer > cannot read Alice's invoice, items, client or profile
+ ✓ tests/access.test.js > another signed-in customer > cannot change or delete Alice's rows
+ ✓ tests/access.test.js > another signed-in customer > cannot plant rows in Alice's account
+ ✓ tests/access.test.js > another signed-in customer > cannot link his own rows to Alice's
+ ✓ tests/access.test.js > another signed-in customer > cannot reach Alice through save_invoice
+ ✓ tests/access.test.js > another signed-in customer > cannot take over Alice's share link
+ ✓ tests/access.test.js > the public share link > shows the invoice to a visitor, without internal ids, and stops when turned off
+ ✓ tests/access.test.js > after every attack above > Alice's data is exactly as it was
+ ✓ tests/limits.test.js > size limits > rejects over-long text in every free-text field
+ ✓ tests/limits.test.js > size limits > accepts text at the limit
+ ✓ tests/limits.test.js > size limits > allows 200 line items and rejects 201
+ ✓ tests/limits.test.js > size limits > applies the item limit to direct inserts too
+ ✓ tests/invoice-rules.test.js > a paid invoice > cannot be edited, through the editor or directly
+ ✓ tests/invoice-rules.test.js > a paid invoice > cannot be deleted
+ ✓ tests/invoice-rules.test.js > a paid invoice > can still have its share link turned on and off
+ ✓ tests/invoice-rules.test.js > a paid invoice > can be marked unpaid, and then edited and deleted again
+ ✓ tests/invoice-rules.test.js > an unpaid invoice > can be edited, and records when it last changed
+ ✓ tests/currency.test.js > invoice currency > defaults to USD for an account with no settings yet
+ ✓ tests/currency.test.js > invoice currency > is taken from the account's setting when the invoice is created
+ ✓ tests/currency.test.js > invoice currency > does not change when the account setting changes later, including on the public link
+ ✓ tests/currency.test.js > invoice currency > does not change when the invoice is edited
+ ✓ tests/currency.test.js > invoice currency > rejects a malformed currency code
+ ✓ tests/data-rules.test.js > database rules > rejects a due date before the issue date
+ ✓ tests/data-rules.test.js > database rules > rejects "paid" without a payment date, and a payment date on anything else
+ ✓ tests/data-rules.test.js > database rules > rejects a blank line item and an invoice saved with no items
+ ✓ tests/data-rules.test.js > database rules > rejects malformed email addresses and unknown currencies
+ ✓ tests/auth-rules.test.js > password rules > rejects a 6-character password
+ ✓ tests/auth-rules.test.js > password rules > rejects a 7-character password
+ ✓ tests/auth-rules.test.js > password rules > rejects "password" and other letters-only passwords
+ ✓ tests/auth-rules.test.js > password rules > rejects digits-only passwords
+ ✓ tests/auth-rules.test.js > password rules > accepts 8 characters with letters and numbers
+ ✓ tests/health.test.js > health check > answers "ok" to a visitor
+ ✓ tests/health.test.js > health check > works as a plain URL, the way an uptime monitor calls it
+ ✓ tests/errors.test.js > friendlyError > recognises a dropped connection however the browser words it
+ ✓ tests/errors.test.js > friendlyError > recognises a request that timed out
+ ✓ tests/errors.test.js > friendlyError > keeps the specific messages for known database errors
+ ✓ tests/errors.test.js > friendlyError > passes through messages written for users and copes with nothing

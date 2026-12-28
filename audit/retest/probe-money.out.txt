@@ -1,0 +1,11 @@
+line totals:    200000 checked, 0 wrong
+invoice totals: 100000 checked, 0 wrong
+ok    [{"quantity":1,"unit_price":0.1},{"quantity":1,"unit_price":0.2}] tax 0% -> app 0.3 + 0 = 0.3; exact 0.3 + 0 = 0.3
+ok    [{"quantity":3,"unit_price":333.33},{"quantity":1,"unit_price":149.99}] tax 20% -> app 1149.98 + 230 = 1379.98; exact 1149.98 + 230 = 1379.98
+ok    [{"quantity":1.15,"unit_price":1.5}] tax 0% -> app 1.73 + 0 = 1.73; exact 1.73 + 0 = 1.73
+ok    [{"quantity":0.35,"unit_price":0.3}] tax 0% -> app 0.11 + 0 = 0.11; exact 0.11 + 0 = 0.11
+ok    [{"quantity":1,"unit_price":1.45}] tax 10% -> app 1.45 + 0.15 = 1.6; exact 1.45 + 0.15 = 1.6
+ok    [{"quantity":1,"unit_price":2.5}] tax 8.25% -> app 2.5 + 0.21 = 2.71; exact 2.5 + 0.21 = 2.71
+running sum of 1000 totals: app 2479350.740000001 -> shown as $2,479,350.74; exact 2479350.74
+JPY display of 1379.98: ¥1,380  (invoice maths still uses 2 decimals)
+huge line 9999999999.99 x 9999999999.99: app 99999999999800000000; exact 9999999999980000000000 cents

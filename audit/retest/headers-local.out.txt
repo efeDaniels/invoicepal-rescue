@@ -1,0 +1,50 @@
+{
+ "headersOnLogin": {
+  "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'uns…",
+  "x-frame-options": "DENY",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=()"
+ },
+ "robotsHeaderOnShareLink": "noindex, nofollow",
+ "robotsHeaderOnLogin": null,
+ "screensRendered": [
+  [
+   "/",
+   true
+  ],
+  [
+   "/invoices",
+   true
+  ],
+  [
+   "/invoices/new",
+   true
+  ],
+  [
+   "/clients",
+   true
+  ],
+  [
+   "/settings",
+   true
+  ],
+  [
+   "/i/…",
+   true
+  ],
+  [
+   "/forgot-password",
+   true
+  ],
+  [
+   "invoice detail",
+   true
+  ]
+ ],
+ "inlineScriptRan": false,
+ "textInsideFrameOnOtherSite": 29,
+ "violationsWhileUsingTheApp": [
+  "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-SlHSUXvpUrZZqHBPWfdJaR/1l5NR39l5yPTcF2NGT3I='), or a nonce ('nonce"
+ ]
+}

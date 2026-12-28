@@ -1,0 +1,2 @@
+combinations checked: 25,000,000, wrong: 0 []
+the 12 failing examples recorded in the audit: 12 now correct, 0 still wrong
