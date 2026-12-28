@@ -1,0 +1,29 @@
+name: Health check and keep-alive
+
+# Calls the app's health check once a day. Two jobs in one:
+#  - Supabase pauses free projects after 7 days without activity; this keeps it awake.
+#  - If the database or API stops answering, the run fails and GitHub emails the repository owner.
+#
+# Repository VARIABLES needed (Settings -> Secrets and variables -> Actions -> Variables).
+# Both values are public (they are in the app's JavaScript), so they are variables, not secrets:
+#   SUPABASE_URL        e.g. https://abcdefgh.supabase.co
+#   SUPABASE_ANON_KEY   the anon / publishable key
+on:
+  schedule:
+    - cron: '41 6 * * *' # every day at 06:41 UTC
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the health check
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          [ -n "$SUPABASE_URL" ] || { echo "::error::SUPABASE_URL variable is not set"; exit 1; }
+          body=$(curl --fail --silent --show-error --max-time 30 -H "apikey: $SUPABASE_ANON_KEY" "$SUPABASE_URL/rest/v1/rpc/health")
+          echo "$body"
+          echo "$body" | grep -q '"status" *: *"ok"'
