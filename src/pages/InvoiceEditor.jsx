@@ -21,7 +21,7 @@ export default function InvoiceEditor() {
   const { id } = useParams()
   const isEdit = Boolean(id)
   const navigate = useNavigate()
-  const { currency } = useAuth()
+  const { currency: accountCurrency } = useAuth()
 
   const [clients, setClients] = useState(null)
   const [form, setForm] = useState({ client_id: '', number: '', issue_date: todayISO(), due_date: addDaysISO(14), tax_rate: '0', notes: '' })
@@ -29,6 +29,9 @@ export default function InvoiceEditor() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [missing, setMissing] = useState(false)
+  // An existing invoice keeps the currency it was issued in; a new one uses the account's.
+  const [invoiceCurrency, setInvoiceCurrency] = useState(null)
+  const currency = invoiceCurrency || accountCurrency
 
   useEffect(() => {
     let cancelled = false
@@ -49,6 +52,7 @@ export default function InvoiceEditor() {
           setMissing(!invoiceRes.error)
           return
         }
+        setInvoiceCurrency(invoice.currency)
         setForm({
           client_id: invoice.client_id,
           number: invoice.number,

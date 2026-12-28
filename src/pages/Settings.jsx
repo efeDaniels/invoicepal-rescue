@@ -62,7 +62,7 @@ export default function Settings() {
           <Field label="Address">
             <textarea rows={3} value={form.address} onChange={set('address')} className={inputClass} />
           </Field>
-          <Field label="Currency" hint="Used for all invoices and dashboard totals.">
+          <Field label="Currency" hint="Used for new invoices and dashboard totals. Existing invoices keep their currency.">
             <select value={form.currency} onChange={set('currency')} className={inputClass}>
               {CURRENCIES.map((code) => (
                 <option key={code} value={code}>

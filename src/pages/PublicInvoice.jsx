@@ -54,7 +54,7 @@ export default function PublicInvoice() {
           client={invoice.client}
           items={invoice.items}
           business={invoice.business}
-          currency={invoice.business?.currency || 'USD'}
+          currency={invoice.currency || 'USD'}
           status={displayStatus(invoice)}
         />
       )}

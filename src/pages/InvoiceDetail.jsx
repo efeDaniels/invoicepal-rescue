@@ -11,7 +11,7 @@ import { Button, buttonClass, Card, EmptyState, ErrorBanner, inputClass, Spinner
 export default function InvoiceDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { profile, currency } = useAuth()
+  const { profile } = useAuth()
   const [invoice, setInvoice] = useState(undefined) // undefined = loading, null = not found
   const [error, setError] = useState('')
   const [busy, setBusy] = useState('')
@@ -160,7 +160,7 @@ export default function InvoiceDetail() {
         client={invoice.clients}
         items={invoice.invoice_items}
         business={profile}
-        currency={currency}
+        currency={invoice.currency}
         status={status}
       />
     </>

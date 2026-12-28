@@ -40,9 +40,14 @@ export default function Dashboard() {
       const d = new Date(now.getFullYear(), now.getMonth() - i, 1)
       months.push({ key: `${d.getFullYear()}-${d.getMonth()}`, label: d.toLocaleDateString(undefined, { month: 'short' }), total: 0 })
     }
-    const result = { outstanding: 0, outstandingCount: 0, overdue: 0, overdueCount: 0, paidThisMonth: 0, paidTotal: 0, paidCount: 0, drafts: 0, months }
+    const result = { outstanding: 0, outstandingCount: 0, overdue: 0, overdueCount: 0, paidThisMonth: 0, paidTotal: 0, paidCount: 0, drafts: 0, months, otherCurrencies: 0 }
 
     for (const invoice of invoices ?? []) {
+      // Amounts in different currencies cannot be added together: totals cover the account's currency only.
+      if (invoice.currency !== currency) {
+        result.otherCurrencies += 1
+        continue
+      }
       const { total } = invoiceTotals(invoice.invoice_items, invoice.tax_rate)
       const status = displayStatus(invoice)
       if (status === 'draft') result.drafts += 1
@@ -64,7 +69,7 @@ export default function Dashboard() {
       }
     }
     return result
-  }, [invoices])
+  }, [invoices, currency])
 
   if (!invoices) return <Spinner />
 
@@ -99,6 +104,12 @@ export default function Dashboard() {
             <StatCard label="Paid this month" value={formatMoney(stats.paidThisMonth, currency)} hint={`${stats.drafts} draft${stats.drafts === 1 ? '' : 's'} not sent yet`} icon={Wallet} tone="bg-emerald-50 text-emerald-600" />
             <StatCard label="Total paid" value={formatMoney(stats.paidTotal, currency)} hint={`${plural(stats.paidCount)} paid`} icon={CheckCircle2} tone="bg-zinc-100 text-zinc-600" />
           </div>
+
+          {stats.otherCurrencies > 0 && (
+            <p className="mt-3 text-xs text-zinc-500">
+              These totals are in {currency}. {plural(stats.otherCurrencies)} in other currencies {stats.otherCurrencies === 1 ? 'is' : 'are'} not included.
+            </p>
+          )}
 
           <div className="mt-6 grid gap-6 lg:grid-cols-5">
             <Card className="p-5 lg:col-span-2">
@@ -137,7 +148,7 @@ export default function Dashboard() {
                       <div className="flex shrink-0 items-center gap-3">
                         <StatusBadge status={displayStatus(invoice)} />
                         <span className="text-sm font-medium text-zinc-900 tabular-nums">
-                          {formatMoney(invoiceTotals(invoice.invoice_items, invoice.tax_rate).total, currency)}
+                          {formatMoney(invoiceTotals(invoice.invoice_items, invoice.tax_rate).total, invoice.currency)}
                         </span>
                       </div>
                     </Link>

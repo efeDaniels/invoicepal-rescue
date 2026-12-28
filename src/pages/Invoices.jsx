@@ -3,13 +3,11 @@ import { Link, useNavigate } from 'react-router-dom'
 import { FileText, Plus } from 'lucide-react'
 import { fetchInvoices } from '../lib/api'
 import { displayStatus, formatDate, formatMoney, friendlyError, invoiceTotals } from '../lib/format'
-import { useAuth } from '../context/AuthContext'
 import { buttonClass, Card, EmptyState, ErrorBanner, PageHeader, Spinner, StatusBadge } from '../components/ui'
 
 const filters = ['all', 'draft', 'sent', 'overdue', 'paid']
 
 export default function Invoices() {
-  const { currency } = useAuth()
   const navigate = useNavigate()
   const [invoices, setInvoices] = useState(null)
   const [error, setError] = useState('')
@@ -83,7 +81,7 @@ export default function Invoices() {
                         <StatusBadge status={displayStatus(invoice)} />
                       </td>
                       <td className="px-5 py-3.5 text-right font-medium whitespace-nowrap text-zinc-900 tabular-nums">
-                        {formatMoney(invoiceTotals(invoice.invoice_items, invoice.tax_rate).total, currency)}
+                        {formatMoney(invoiceTotals(invoice.invoice_items, invoice.tax_rate).total, invoice.currency)}
                       </td>
                     </tr>
                   ))}
