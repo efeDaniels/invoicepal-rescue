@@ -1,0 +1,62 @@
+{
+  "offlineDashboard": {
+    "secondsUntilAnyMessage": 8,
+    "waitedSeconds": 8,
+    "requestAttempts": 8,
+    "final": {
+      "alert": "TypeError: Failed to fetch",
+      "spinner": false,
+      "main": "Dashboard How your business is doing right now. New invoice TypeError: Failed to fetch Outstanding $0.00 0 invoices awaiting payment Overdue $0.00 0 invoices pa"
+    }
+  },
+  "server500Invoices": {
+    "secondsUntilAnyMessage": 8,
+    "waitedSeconds": 8,
+    "requestAttempts": 4,
+    "final": {
+      "alert": "TypeError: Failed to fetch",
+      "spinner": false,
+      "main": "Invoices Everything you have billed. New invoice TypeError: Failed to fetch All Draft Sent Overdue Paid INVOICE CLIENT DUE STATUS AMOUNT No all invoices."
+    }
+  },
+  "profileFails": {
+    "secondsUntilAnyMessage": null,
+    "waitedSeconds": 45,
+    "requestAttempts": 4,
+    "final": {
+      "alert": null,
+      "spinner": false,
+      "main": "Dashboard How your business is doing right now. New invoice Outstanding $3,992.98 2 invoices awaiting payment Overdue $2,613.00 1 invoice past due Paid this mon"
+    }
+  },
+  "heavyAccountDashboard": {
+    "seconds": "1.0",
+    "invoiceRequests": [
+      {
+        "url": "invoices?select=*,clients(name,company),invoice_items(quantity,unit_price)&order=created_a",
+        "kB": 471
+      }
+    ],
+    "totalPaidShown": [
+      "ZZZ 0.00",
+      "0 invoices awaiting payment",
+      "ZZZ 0.00",
+      "0 invoices past due",
+      "ZZZ 100,000.00",
+      "0 drafts not sent yet",
+      "ZZZ 100,000.00",
+      "1000 invoices paid"
+    ]
+  },
+  "roundingOnScreen": {
+    "quantity": "0.25",
+    "price": "19.90",
+    "exact": "4.98",
+    "shown": [
+      "$4.99",
+      "$4.99",
+      "$0.00",
+      "$4.99"
+    ]
+  }
+}

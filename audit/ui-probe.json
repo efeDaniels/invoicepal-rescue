@@ -1,0 +1,495 @@
+{
+  "axe": {
+    "dashboard-desktop": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 1,
+        "sample": "<a class=\"inline-flex cursor-p...\" href=\"/invoices/new\" data-discover=\"true\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "invoices-desktop": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 1,
+        "sample": "<a class=\"inline-flex cursor-p...\" href=\"/invoices/new\" data-discover=\"true\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "invoice-detail-desktop": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 10,
+        "sample": "<button type=\"button\" class=\"inline-flex cursor-p...\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "invoice-paid-desktop": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 9,
+        "sample": "<p class=\"text-xs font-semibold tracking-widest text-emerald-600 uppercase\">Invoice</p>",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #009966, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected c"
+      }
+    ],
+    "invoice-new-desktop": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 5,
+        "sample": "<button type=\"submit\" class=\"inline-flex cursor-p...\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "invoice-edit-desktop": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 5,
+        "sample": "<button type=\"submit\" class=\"inline-flex cursor-p...\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "clients-desktop": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 1,
+        "sample": "<button type=\"button\" class=\"inline-flex cursor-p...\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "settings-desktop": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 1,
+        "sample": "<button type=\"submit\" class=\"inline-flex cursor-p...\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "client-modal-desktop": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 2,
+        "sample": "<button type=\"button\" class=\"inline-flex cursor-p...\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "dashboard-phone": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 2,
+        "sample": "<a class=\"inline-flex cursor-p...\" href=\"/invoices/new\" data-discover=\"true\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "invoices-phone": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 2,
+        "sample": "<a class=\"inline-flex cursor-p...\" href=\"/invoices/new\" data-discover=\"true\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "invoice-detail-phone": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 10,
+        "sample": "<button type=\"button\" class=\"inline-flex cursor-p...\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "nodes": 1,
+        "sample": "<div class=\"mt-10 overflow-x-auto\">",
+        "detail": "Element should have focusable content"
+      }
+    ],
+    "invoice-paid-phone": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 9,
+        "sample": "<p class=\"text-xs font-semibold tracking-widest text-emerald-600 uppercase\">Invoice</p>",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #009966, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected c"
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "nodes": 1,
+        "sample": "<div class=\"mt-10 overflow-x-auto\">",
+        "detail": "Element should have focusable content"
+      }
+    ],
+    "invoice-new-phone": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 2,
+        "sample": "<button type=\"submit\" class=\"inline-flex cursor-p...\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "invoice-edit-phone": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 2,
+        "sample": "<button type=\"submit\" class=\"inline-flex cursor-p...\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "clients-phone": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 2,
+        "sample": "<button type=\"button\" class=\"inline-flex cursor-p...\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "settings-phone": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 2,
+        "sample": "<button type=\"submit\" class=\"inline-flex cursor-p...\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "public-invoice-phone": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 9,
+        "sample": "<p class=\"text-xs font-semibold tracking-widest text-emerald-600 uppercase\">Invoice</p>",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #009966, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected c"
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "nodes": 1,
+        "sample": "<div class=\"mt-10 overflow-x-auto\">",
+        "detail": "Element should have focusable content"
+      }
+    ],
+    "public-invoice-desktop": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 10,
+        "sample": "<p class=\"text-xs font-semibold tracking-widest text-emerald-600 uppercase\">Invoice</p>",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #009966, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected c"
+      }
+    ],
+    "login-desktop": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 2,
+        "sample": "<p class=\"relative text-sm text-zinc-500\">Invoicing for freelancers.</p>",
+        "detail": "Element has insufficient color contrast of 4.12 (foreground color: #71717b, background color: #09090b, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ],
+    "login-phone": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 1,
+        "sample": "<button type=\"submit\" class=\"inline-flex cursor-p...\">",
+        "detail": "Element has insufficient color contrast of 3.65 (foreground color: #ffffff, background color: #009966, font size: 10.5pt (14px), font weight: normal). Expected "
+      }
+    ]
+  },
+  "layout": {
+    "dashboard-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"View all\" 51x20"
+      ],
+      "linksButtonsUnder44pxTall": 7
+    },
+    "invoices-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"INV-0005\" 65x17",
+        "a \"INV-0004\" 65x17",
+        "a \"INV-0003\" 65x17",
+        "a \"INV-0002\" 65x17",
+        "a \"INV-0001\" 63x17"
+      ],
+      "linksButtonsUnder44pxTall": 16
+    },
+    "invoice-detail-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Invoices\" 75x20"
+      ],
+      "linksButtonsUnder44pxTall": 13
+    },
+    "invoice-paid-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Invoices\" 75x20"
+      ],
+      "linksButtonsUnder44pxTall": 11
+    },
+    "invoice-new-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Back\" 54x20"
+      ],
+      "linksButtonsUnder44pxTall": 10
+    },
+    "invoice-edit-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Back\" 54x20"
+      ],
+      "linksButtonsUnder44pxTall": 11
+    },
+    "clients-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [],
+      "linksButtonsUnder44pxTall": 12
+    },
+    "settings-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [],
+      "linksButtonsUnder44pxTall": 6
+    },
+    "client-modal-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [],
+      "linksButtonsUnder44pxTall": 15
+    },
+    "dashboard-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"View all\" 51x20"
+      ],
+      "linksButtonsUnder44pxTall": 3
+    },
+    "invoices-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"INV-0005\" 65x17",
+        "a \"INV-0004\" 65x17",
+        "a \"INV-0003\" 65x17",
+        "a \"INV-0002\" 65x17",
+        "a \"INV-0001\" 63x17"
+      ],
+      "linksButtonsUnder44pxTall": 12
+    },
+    "invoice-detail-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Invoices\" 75x20"
+      ],
+      "linksButtonsUnder44pxTall": 9
+    },
+    "invoice-paid-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Invoices\" 75x20"
+      ],
+      "linksButtonsUnder44pxTall": 7
+    },
+    "invoice-new-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Back\" 54x20"
+      ],
+      "linksButtonsUnder44pxTall": 6
+    },
+    "invoice-edit-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Back\" 54x20"
+      ],
+      "linksButtonsUnder44pxTall": 7
+    },
+    "clients-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [],
+      "linksButtonsUnder44pxTall": 8
+    },
+    "settings-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [],
+      "linksButtonsUnder44pxTall": 2
+    },
+    "public-invoice-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [],
+      "linksButtonsUnder44pxTall": 1
+    },
+    "public-invoice-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [],
+      "linksButtonsUnder44pxTall": 1
+    },
+    "login-desktop": {
+      "viewport": 1280,
+      "pageWidth": 1280,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Sign up\" 50x17"
+      ],
+      "linksButtonsUnder44pxTall": 2
+    },
+    "login-phone": {
+      "viewport": 375,
+      "pageWidth": 375,
+      "horizontalScroll": false,
+      "targetsUnder24px": [
+        "a \"Sign up\" 50x17"
+      ],
+      "linksButtonsUnder44pxTall": 2
+    }
+  },
+  "keyboardModal": {
+    "tabStops": [
+      "in  input:Acme Inc.",
+      "in  input:jane@acme.com",
+      "in  textarea:",
+      "in  button:Cancel",
+      "in  button:Save client",
+      "OUT body:InvoicePal\nDashboard",
+      "OUT a:Dashboard",
+      "OUT a:Invoices",
+      "OUT a:Clients",
+      "OUT a:Settings",
+      "OUT button:Sign out",
+      "OUT button:New client"
+    ],
+    "escapedDialog": true,
+    "dialogClosedOnEsc": true,
+    "focusAfterClose": "button:New client"
+  },
+  "keyboardInvoices": [
+    "a:Dashboard|outline:auto 1px|shadow:none",
+    "a:Invoices|outline:auto 1px|shadow:none",
+    "a:Clients|outline:auto 1px|shadow:none",
+    "a:Settings|outline:auto 1px|shadow:none",
+    "button:Sign out|outline:auto 1px|shadow:none",
+    "a:New invoice|outline:solid 2px|shadow:none",
+    "button:All|outline:auto 1px|shadow:none",
+    "button:Draft|outline:auto 1px|shadow:none",
+    "button:Sent|outline:auto 1px|shadow:none",
+    "button:Overdue|outline:auto 1px|shadow:none",
+    "button:Paid|outline:auto 1px|shadow:none",
+    "a:INV-0005|outline:auto 1px|shadow:none",
+    "a:INV-0004|outline:auto 1px|shadow:none",
+    "a:INV-0003|outline:auto 1px|shadow:none"
+  ],
+  "skipLink": false,
+  "signupShortPassword": "Please use a password with at least 8 characters.",
+  "loginWrongPassword": "Invalid login credentials",
+  "forgotPasswordLink": false,
+  "unknownShareLink": "InvoicePal This invoice isn't available The link may be wrong, or the sender has turned sharing off. Sent with InvoicePal",
+  "signedOutRedirect": "/login",
+  "failProfileOnly": {
+    "alert": null,
+    "spinner": false,
+    "main": "Dashboard How your business is doing right now. New invoice Outstanding $3,992.98 2 invoices awaiting payment Overdue $2,613.00 1 invoice past due Paid this month $520.10 1 draft not sent yet Total paid $4,180.10 2 invoi"
+  },
+  "failAllOffline": {
+    "alert": null,
+    "spinner": true,
+    "main": ""
+  },
+  "failServer500": {
+    "alert": null,
+    "spinner": true,
+    "main": ""
+  },
+  "failHang": {
+    "alert": null,
+    "spinner": true,
+    "main": ""
+  },
+  "failPublicLinkOffline": "InvoicePal This invoice isn't available The link may be wrong, or the sender has turned sharing off. Sent with InvoicePal",
+  "failSaveOffline": {
+    "alert": "TypeError: Failed to fetch",
+    "spinner": false,
+    "main": "Back New invoice Cancel Save invoice TypeError: Failed to fetch Client Select a client… Hana Suzuki — Lumen Health Marcus Lindqvist — Fjord Freight Invoice number Issue date Due date Line items DESCRIPTION QTY PRICE AMOU",
+    "formKept": "Offline test line"
+  },
+  "doubleClickClient": {
+    "clientsCreated": 1
+  },
+  "sameInstantSubmitClient": {
+    "clientsCreated": 2
+  },
+  "scriptInjection": {
+    "clients": false,
+    "invoices": false,
+    "detail": false,
+    "edit": false,
+    "public": false,
+    "dashboard": false
+  },
+  "currencySwitch": {
+    "invoice": "INV-0001",
+    "publicTotalBefore": "$7,400.00",
+    "publicTotalAfterChangingSettingsToJPY": "¥7,400",
+    "restoredTo": "$7,400.00"
+  },
+  "paidInvoiceActions": [
+    "Invoices",
+    "Mark as unpaid",
+    "Edit",
+    "Print / PDF",
+    "Delete invoice",
+    "Create link"
+  ]
+}

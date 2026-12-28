@@ -1,0 +1,60 @@
+REJECTED pw-5-chars             Sign up with a 5-character password
+         -> weak_password Password should be at least 6 characters.
+ACCEPTED pw-6-chars             Sign up with a 6-character password (the form demands 8)
+         -> ok
+ACCEPTED pw-common              Sign up with the password "password"
+         -> ok
+REJECTED signup-existing        Sign up with an email that already has an account
+         -> user_already_exists User already registered (a distinct message tells an outsider the address is registered)
+REJECTED status-invalid         Invoice with a made-up status
+         -> 23514 new row for relation "invoices" violates check constraint "invoices_status_check"
+REJECTED tax-over-100           Tax rate of 101%
+         -> 23514 new row for relation "invoices" violates check constraint "invoices_tax_rate_check"
+REJECTED tax-negative           Negative tax rate
+         -> 23514 new row for relation "invoices" violates check constraint "invoices_tax_rate_check"
+ACCEPTED due-before-issue       Due date before the issue date (the form blocks this)
+         -> ok
+ACCEPTED paid-no-date           Status "paid" with no payment date
+         -> ok
+ACCEPTED draft-with-paid-date   A draft that carries a payment date in 2031
+         -> ok
+ACCEPTED number-10k             Invoice number 10,000 characters long
+         -> ok
+ACCEPTED notes-1mb              Notes field holding 1 MB of text
+         -> ok
+ACCEPTED notes-8mb              Notes field holding 8 MB of text
+         -> ok
+ACCEPTED client-bad-email       Client with an invalid email address
+         -> ok
+REJECTED client-blank-name      Client whose name is only spaces
+         -> 23514 new row for relation "clients" violates check constraint "clients_name_check"
+REJECTED qty-negative           Negative quantity
+         -> 23514 new row for relation "invoice_items" violates check constraint "invoice_items_quantity_check"
+REJECTED price-negative         Negative price (so no credit / discount lines either)
+         -> 23514 new row for relation "invoice_items" violates check constraint "invoice_items_unit_price_check"
+ACCEPTED item-blank             Line item with an empty description
+         -> ok
+ACCEPTED item-huge              Line item of 9,999,999,999.99 x 9,999,999,999.99
+         -> ok
+ACCEPTED item-rounding          Quantity 1.005 and price 19.999 sent to the API
+         -> stored as quantity 1.01, price 20
+ACCEPTED items-5000             One invoice with 5,000 line items
+         -> ok
+ACCEPTED items-none             Invoice saved with no line items at all (the form blocks this)
+         -> ok
+ACCEPTED currency-fake          Profile currency set to "ZZZ"
+         -> ok
+ACCEPTED row-cap                Account with more invoices than the API returns in one request
+         -> account has 1014 invoices; the dashboard query received 1000
+ACCEPTED row-cap-money          Effect on "Total paid" for the 1,005 x 100.00 paid invoices
+         -> true total 100500.00; dashboard would add up 1000 of them = 100000.00
+ACCEPTED login-bruteforce       60 wrong-password attempts on one account, back to back
+         -> 60 answered "invalid credentials", 0 rate-limited, in 3.2s
+ACCEPTED login-after-guesses    Correct password still works right after the 60 failures (no lockout)
+         -> ok
+ACCEPTED signup-flood           40 sign-ups in a row from one machine
+         -> 40 accounts created, 0 rate-limited
+ACCEPTED share-guessing         300 share-link guesses in parallel with no account
+         -> 300/300 answered in 0.2s (token space is 2^122, so guessing is not practical)
+
+throwaway account: mallory-1798455117011@example.com

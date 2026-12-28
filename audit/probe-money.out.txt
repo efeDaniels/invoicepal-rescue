@@ -1,0 +1,19 @@
+line totals:    200000 checked, 660 wrong
+    {"quantity":914.5,"unit_price":17383.67,"app":15897366.21,"exact":15897366.22}
+    {"quantity":2.5,"unit_price":15941.93,"app":39854.82,"exact":39854.83}
+    {"quantity":22.25,"unit_price":11967.74,"app":266282.21,"exact":266282.22}
+    {"quantity":20.65,"unit_price":5648.9,"app":116649.78,"exact":116649.79}
+    {"quantity":490.9,"unit_price":16914.25,"app":8303205.32,"exact":8303205.33}
+invoice totals: 100000 checked, 2100 wrong
+    {"rate":10,"items":[{"quantity":29.12,"unit_price":842.06},{"quantity":27.55,"unit_price":91.1},{"quantity":37.46,"unit_price":435.55}],"app":{"subtotal":43346.29,"tax":4334.63,"total":47680.92},"exact":{"subtotal":43346.3,"tax":4334.63,"total":47680.93}}
+    {"rate":5,"items":[{"quantity":5.21,"unit_price":75.44},{"quantity":31.32,"unit_price":73.09},{"quantity":11.41,"unit_price":144.6},{"quantity":19.82,"unit_price":731.54},{"quantity":22.9,"unit_price":895.17},{"quantity":12.71,"unit_price":317.25},{"quantity":29.5,"unit_price":21.93}],"app":{"subtotal":44009.8,"tax":2200.49,"total":46210.29},"exact":{"subtotal":44009.81,"tax":2200.49,"total":46210.3}}
+    {"rate":8.25,"items":[{"quantity":13.34,"unit_price":619.08},{"quantity":29.63,"unit_price":682.2},{"quantity":19.5,"unit_price":37.55}],"app":{"subtotal":29204.34,"tax":2409.36,"total":31613.7},"exact":{"subtotal":29204.35,"tax":2409.36,"total":31613.71}}
+ok    [{"quantity":1,"unit_price":0.1},{"quantity":1,"unit_price":0.2}] tax 0% -> app 0.3 + 0 = 0.3; exact 0.3 + 0 = 0.3
+ok    [{"quantity":3,"unit_price":333.33},{"quantity":1,"unit_price":149.99}] tax 20% -> app 1149.98 + 230 = 1379.98; exact 1149.98 + 230 = 1379.98
+ok    [{"quantity":1.15,"unit_price":1.5}] tax 0% -> app 1.73 + 0 = 1.73; exact 1.73 + 0 = 1.73
+ok    [{"quantity":0.35,"unit_price":0.3}] tax 0% -> app 0.11 + 0 = 0.11; exact 0.11 + 0 = 0.11
+ok    [{"quantity":1,"unit_price":1.45}] tax 10% -> app 1.45 + 0.15 = 1.6; exact 1.45 + 0.15 = 1.6
+ok    [{"quantity":1,"unit_price":2.5}] tax 8.25% -> app 2.5 + 0.21 = 2.71; exact 2.5 + 0.21 = 2.71
+running sum of 1000 totals: app 2479350.740000001 -> shown as $2,479,350.74; exact 2479350.74
+JPY display of 1379.98: ¥1,380  (invoice maths still uses 2 decimals)
+huge line 9999999999.99 x 9999999999.99: app 99999999999800000000; exact 9999999999980000000000 cents
