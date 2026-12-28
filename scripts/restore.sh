@@ -28,11 +28,34 @@ if [ "$existing" != "0" ]; then
   exit 1
 fi
 
+# Some rules in the database were added after launch and only apply to new or changed rows
+# (they are marked NOT VALID), so a backup can hold older rows that would not pass them today.
+# Loading must put those rows back exactly as they were. The rules are therefore taken off for
+# the load and put back, in the same not-yet-validated state, straight after it.
+HOLD_RULES="
+create temporary table held_rules on commit drop as
+  select c.conrelid::regclass::text as tbl, c.conname, pg_get_constraintdef(c.oid) as def
+  from pg_constraint c join pg_namespace n on n.oid = c.connamespace
+  where n.nspname = 'public' and c.contype = 'c' and not c.convalidated;
+do \$\$ declare r record; begin
+  for r in select * from pg_temp.held_rules loop
+    execute format('alter table %s drop constraint %I', r.tbl, r.conname);
+  end loop;
+end \$\$;"
+RESTORE_RULES="
+do \$\$ declare r record; begin
+  for r in select * from pg_temp.held_rules loop
+    execute format('alter table %s add constraint %I %s', r.tbl, r.conname, r.def);
+  end loop;
+end \$\$;"
+
 # One transaction: either everything is restored or nothing is.
 # session_replication_role = replica loads rows without firing triggers or checking foreign keys mid-load.
 run_psql --single-transaction --variable ON_ERROR_STOP=1 \
   --command 'SET session_replication_role = replica' \
-  --file "$DATA_FILE" >/dev/null
+  --command "$HOLD_RULES" \
+  --file "$DATA_FILE" \
+  --command "$RESTORE_RULES" >/dev/null
 
 echo "Restored. Row counts now:"
 run_psql -Atc "select 'users ' || count(*) from auth.users union all select 'clients ' || count(*) from public.clients union all select 'invoices ' || count(*) from public.invoices union all select 'invoice_items ' || count(*) from public.invoice_items union all select 'profiles ' || count(*) from public.profiles"
