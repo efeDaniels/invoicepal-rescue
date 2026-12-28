@@ -36,16 +36,24 @@ export function addDaysISO(days) {
   return toISODate(date)
 }
 
-const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100
+// Money is calculated in whole numbers (hundredths) so that results are exact to the cent.
+// Multiplying decimals directly loses precision: 0.25 * 19.90 came out as 4.97 instead of 4.98.
+const hundredths = (value) => BigInt(Math.round((Number(value) || 0) * 100))
+const divideHalfUp = (n, d) => (n * 2n + d) / (d * 2n)
+const fromCents = (cents) => Number(cents) / 100
+
+function lineTotalCents(item) {
+  return divideHalfUp(hundredths(item.quantity) * hundredths(item.unit_price), 100n)
+}
 
 export function lineTotal(item) {
-  return round2((Number(item.quantity) || 0) * (Number(item.unit_price) || 0))
+  return fromCents(lineTotalCents(item))
 }
 
 export function invoiceTotals(items = [], taxRate = 0) {
-  const subtotal = round2(items.reduce((sum, item) => sum + lineTotal(item), 0))
-  const tax = round2((subtotal * (Number(taxRate) || 0)) / 100)
-  return { subtotal, tax, total: round2(subtotal + tax) }
+  const subtotal = items.reduce((sum, item) => sum + lineTotalCents(item), 0n)
+  const tax = divideHalfUp(subtotal * hundredths(taxRate), 10000n)
+  return { subtotal: fromCents(subtotal), tax: fromCents(tax), total: fromCents(subtotal + tax) }
 }
 
 // "overdue" is not stored: it is a sent invoice whose due date has passed.
