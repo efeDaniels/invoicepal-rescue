@@ -95,18 +95,25 @@ export default function InvoiceDetail() {
                 <Undo2 className="h-4 w-4" /> Mark as unpaid
               </Button>
             )}
-            <Link to={`/invoices/${id}/edit`} className={buttonClass('secondary')}>
-              <Pencil className="h-4 w-4" /> Edit
-            </Link>
+            {invoice.status !== 'paid' && (
+              <Link to={`/invoices/${id}/edit`} className={buttonClass('secondary')}>
+                <Pencil className="h-4 w-4" /> Edit
+              </Link>
+            )}
             <Button variant="secondary" onClick={() => window.print()}>
               <Printer className="h-4 w-4" /> Print / PDF
             </Button>
-            <Button variant="danger" loading={busy === 'delete'} onClick={handleDelete} aria-label="Delete invoice">
-              <Trash2 className="h-4 w-4" />
-            </Button>
+            {invoice.status !== 'paid' && (
+              <Button variant="danger" loading={busy === 'delete'} onClick={handleDelete} aria-label="Delete invoice">
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            )}
           </div>
         </div>
         <ErrorBanner message={error} />
+        {invoice.status === 'paid' && (
+          <p className="mb-4 text-sm text-zinc-500">This invoice is paid, so it is locked. To edit or delete it, mark it as unpaid first.</p>
+        )}
         {!profile?.business_name && (
           <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
             Your invoices don't show who they are from yet.{' '}

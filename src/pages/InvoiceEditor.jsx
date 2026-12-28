@@ -29,6 +29,7 @@ export default function InvoiceEditor() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [missing, setMissing] = useState(false)
+  const [locked, setLocked] = useState(false)
   // An existing invoice keeps the currency it was issued in; a new one uses the account's.
   const [invoiceCurrency, setInvoiceCurrency] = useState(null)
   const currency = invoiceCurrency || accountCurrency
@@ -53,6 +54,7 @@ export default function InvoiceEditor() {
           return
         }
         setInvoiceCurrency(invoice.currency)
+        setLocked(invoice.status === 'paid')
         setForm({
           client_id: invoice.client_id,
           number: invoice.number,
@@ -125,6 +127,15 @@ export default function InvoiceEditor() {
       <EmptyState title="Invoice not found" text="It may have been deleted.">
         <Link to="/invoices" className={buttonClass('secondary')}>
           Back to invoices
+        </Link>
+      </EmptyState>
+    )
+  }
+  if (locked) {
+    return (
+      <EmptyState title="This invoice is paid" text="Paid invoices are locked. Mark it as unpaid first if you need to change it.">
+        <Link to={`/invoices/${id}`} className={buttonClass('secondary')}>
+          Back to the invoice
         </Link>
       </EmptyState>
     )

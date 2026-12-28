@@ -7,9 +7,10 @@ let alice, bob, visitor
 let aClient, aInvoice, aItem, bClient, bInvoice
 let snapshot
 
+// updated_at is left out: Alice turns her own share link on and off during these tests.
 const aliceData = async () =>
   JSON.stringify({
-    invoices: (await alice.sb.from('invoices').select('*, invoice_items(*)').order('number')).data,
+    invoices: (await alice.sb.from('invoices').select('*, invoice_items(*)').order('number')).data.map(({ updated_at, ...rest }) => rest),
     clients: (await alice.sb.from('clients').select('*').order('name')).data,
     profile: (await alice.sb.from('profiles').select('*')).data,
   })
