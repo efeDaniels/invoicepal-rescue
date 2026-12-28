@@ -123,7 +123,7 @@ export default function Dashboard() {
             <Card className="lg:col-span-3">
               <div className="flex items-center justify-between px-5 pt-5">
                 <h2 className="text-sm font-semibold text-zinc-900">Recent invoices</h2>
-                <Link to="/invoices" className="text-sm font-medium text-emerald-700 hover:underline">
+                <Link to="/invoices" className="-my-1 inline-block py-1 text-sm font-medium text-emerald-700 hover:underline">
                   View all
                 </Link>
               </div>

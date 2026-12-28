@@ -76,7 +76,7 @@ export default function AuthPage({ mode }) {
               <p className="mt-2 text-sm text-zinc-600">
                 We sent a confirmation link to <strong>{email}</strong>. Click it to activate your account, then log in.
               </p>
-              <Link to="/login" className="mt-6 inline-block text-sm font-medium text-emerald-700 hover:underline">
+              <Link to="/login" className="mt-5 inline-block py-1 text-sm font-medium text-emerald-700 hover:underline">
                 Back to log in
               </Link>
             </div>
@@ -106,7 +106,7 @@ export default function AuthPage({ mode }) {
                 </Button>
                 {!isSignup && (
                   <p className="text-center text-sm">
-                    <Link to="/forgot-password" className="font-medium text-emerald-700 hover:underline">
+                    <Link to="/forgot-password" className="-my-1 inline-block py-1 font-medium text-emerald-700 hover:underline">
                       Forgot your password?
                     </Link>
                   </p>
@@ -114,7 +114,7 @@ export default function AuthPage({ mode }) {
               </form>
               <p className="mt-6 text-center text-sm text-zinc-500">
                 {isSignup ? 'Already have an account? ' : "Don't have an account? "}
-                <Link to={isSignup ? '/login' : '/signup'} className="font-medium text-emerald-700 hover:underline">
+                <Link to={isSignup ? '/login' : '/signup'} className="-my-1 inline-block py-1 font-medium text-emerald-700 hover:underline">
                   {isSignup ? 'Log in' : 'Sign up'}
                 </Link>
               </p>

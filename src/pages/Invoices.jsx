@@ -107,7 +107,7 @@ export default function Invoices() {
                   {visible.map((invoice) => (
                     <tr key={invoice.id} onClick={() => navigate(`/invoices/${invoice.id}`)} className="cursor-pointer hover:bg-zinc-50">
                       <td className="px-5 py-3.5 font-medium whitespace-nowrap text-zinc-900">
-                        <Link to={`/invoices/${invoice.id}`} onClick={(e) => e.stopPropagation()}>
+                        <Link to={`/invoices/${invoice.id}`} onClick={(e) => e.stopPropagation()} className="-my-1 inline-block py-1">
                           {invoice.number}
                         </Link>
                       </td>

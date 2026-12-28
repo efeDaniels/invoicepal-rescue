@@ -56,7 +56,7 @@ export default function ForgotPassword() {
           </>
         )}
         <p className="mt-6 text-center text-sm text-zinc-500">
-          <Link to="/login" className="font-medium text-emerald-700 hover:underline">
+          <Link to="/login" className="-my-1 inline-block py-1 font-medium text-emerald-700 hover:underline">
             Back to log in
           </Link>
         </p>

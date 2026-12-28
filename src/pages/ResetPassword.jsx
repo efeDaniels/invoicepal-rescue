@@ -56,7 +56,7 @@ export default function ResetPassword() {
           <>
             <h1 className="mt-8 text-2xl font-semibold tracking-tight">This link has expired</h1>
             <p className="mt-2 text-sm text-zinc-600">Reset links work once and for one hour. Ask for a new one and use it straight away.</p>
-            <Link to="/forgot-password" className="mt-6 inline-block text-sm font-medium text-emerald-700 hover:underline">
+            <Link to="/forgot-password" className="mt-5 inline-block py-1 text-sm font-medium text-emerald-700 hover:underline">
               Send a new link
             </Link>
           </>

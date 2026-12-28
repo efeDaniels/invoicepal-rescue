@@ -163,7 +163,7 @@ export default function InvoiceEditor() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <Link to={backTo} className="mb-4 inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900">
+      <Link to={backTo} className="-mt-1 mb-3 inline-flex items-center gap-1.5 py-1 text-sm text-zinc-500 hover:text-zinc-900">
         <ArrowLeft className="h-4 w-4" /> Back
       </Link>
       <PageHeader title={isEdit ? `Edit ${form.number}` : 'New invoice'}>

@@ -89,7 +89,7 @@ export default function InvoiceDetail() {
   return (
     <>
       <div className="print:hidden">
-        <Link to="/invoices" className="mb-4 inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900">
+        <Link to="/invoices" className="-mt-1 mb-3 inline-flex items-center gap-1.5 py-1 text-sm text-zinc-500 hover:text-zinc-900">
           <ArrowLeft className="h-4 w-4" /> Invoices
         </Link>
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -131,7 +131,7 @@ export default function InvoiceDetail() {
         {!profile?.business_name && (
           <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
             Your invoices don't show who they are from yet.{' '}
-            <Link to="/settings" className="font-medium underline">
+            <Link to="/settings" className="-my-1 inline-block py-1 font-medium underline">
               Add your business details
             </Link>
             .
