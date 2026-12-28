@@ -3,7 +3,7 @@ import { AlertCircle, Loader2, WifiOff, X } from 'lucide-react'
 
 const buttonVariants = {
   primary: 'bg-zinc-900 text-white hover:bg-zinc-700 focus-visible:outline-zinc-900',
-  accent: 'bg-emerald-600 text-white hover:bg-emerald-500 focus-visible:outline-emerald-600',
+  accent: 'bg-emerald-700 text-white hover:bg-emerald-800 focus-visible:outline-emerald-700',
   secondary: 'bg-white text-zinc-800 ring-1 ring-inset ring-zinc-200 hover:bg-zinc-50 focus-visible:outline-zinc-400',
   ghost: 'text-zinc-600 hover:bg-zinc-100 focus-visible:outline-zinc-400',
   danger: 'bg-white text-red-600 ring-1 ring-inset ring-red-200 hover:bg-red-50 focus-visible:outline-red-500',

@@ -10,7 +10,7 @@ export default function InvoiceDocument({ invoice, client, business, items, curr
     <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-xs sm:p-10 print:rounded-none print:border-0 print:p-0 print:shadow-none">
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div>
-          <p className="text-xs font-semibold tracking-widest text-emerald-600 uppercase">Invoice</p>
+          <p className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">Invoice</p>
           <p className="mt-1 text-2xl font-semibold tracking-tight text-zinc-900">{invoice.number}</p>
           <div className="mt-2">
             <StatusBadge status={status} />
@@ -25,25 +25,25 @@ export default function InvoiceDocument({ invoice, client, business, items, curr
 
       <div className="mt-10 grid gap-6 text-sm sm:grid-cols-3">
         <div>
-          <p className="text-xs font-medium tracking-wide text-zinc-400 uppercase">Billed to</p>
+          <p className="text-xs font-medium tracking-wide text-zinc-500 uppercase">Billed to</p>
           <p className="mt-1.5 font-medium text-zinc-900">{client?.name}</p>
           {client?.company && <p className="text-zinc-600">{client.company}</p>}
           {client?.email && <p className="text-zinc-600">{client.email}</p>}
           {client?.address && <p className="whitespace-pre-line text-zinc-600">{client.address}</p>}
         </div>
         <div>
-          <p className="text-xs font-medium tracking-wide text-zinc-400 uppercase">Issued</p>
+          <p className="text-xs font-medium tracking-wide text-zinc-500 uppercase">Issued</p>
           <p className="mt-1.5 text-zinc-900">{formatDate(invoice.issue_date)}</p>
         </div>
         <div>
-          <p className="text-xs font-medium tracking-wide text-zinc-400 uppercase">Due</p>
+          <p className="text-xs font-medium tracking-wide text-zinc-500 uppercase">Due</p>
           <p className="mt-1.5 text-zinc-900">{formatDate(invoice.due_date)}</p>
         </div>
       </div>
 
       <div className="mt-10 overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-zinc-200 text-xs tracking-wide text-zinc-400 uppercase">
+          <thead className="border-b border-zinc-200 text-xs tracking-wide text-zinc-500 uppercase">
             <tr>
               <th className="py-2.5 pr-4 font-medium">Description</th>
               <th className="px-4 py-2.5 text-right font-medium">Qty</th>
@@ -85,7 +85,7 @@ export default function InvoiceDocument({ invoice, client, business, items, curr
 
       {invoice.notes && (
         <div className="mt-10 border-t border-zinc-100 pt-6">
-          <p className="text-xs font-medium tracking-wide text-zinc-400 uppercase">Notes</p>
+          <p className="text-xs font-medium tracking-wide text-zinc-500 uppercase">Notes</p>
           <p className="mt-1.5 text-sm whitespace-pre-line text-zinc-600">{invoice.notes}</p>
         </div>
       )}

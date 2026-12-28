@@ -70,7 +70,7 @@ export default function PublicInvoice() {
         />
       )}
 
-      <p className="mt-8 text-center text-xs text-zinc-400 print:hidden">Sent with InvoicePal</p>
+      <p className="mt-8 text-center text-xs text-zinc-500 print:hidden">Sent with InvoicePal</p>
     </div>
   )
 }

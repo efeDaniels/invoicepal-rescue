@@ -57,7 +57,7 @@ export default function AuthPage({ mode }) {
             ))}
           </ul>
         </div>
-        <p className="relative text-sm text-zinc-500">Invoicing for freelancers.</p>
+        <p className="relative text-sm text-zinc-400">Invoicing for freelancers.</p>
       </div>
 
       <div className="flex items-center justify-center px-6 py-12">

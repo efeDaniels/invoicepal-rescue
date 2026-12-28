@@ -200,7 +200,7 @@ export default function InvoiceEditor() {
       <Card className="mt-6 p-6">
         <h2 className="text-sm font-semibold text-zinc-900">Line items</h2>
         <div className="mt-4 space-y-3">
-          <div className="hidden grid-cols-[1fr_5rem_8rem_8rem_2.25rem] gap-3 text-xs font-medium tracking-wide text-zinc-400 uppercase sm:grid">
+          <div className="hidden grid-cols-[1fr_5rem_8rem_8rem_2.25rem] gap-3 text-xs font-medium tracking-wide text-zinc-500 uppercase sm:grid">
             <span>Description</span>
             <span className="text-right">Qty</span>
             <span className="text-right">Price</span>

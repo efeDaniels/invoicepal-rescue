@@ -72,7 +72,7 @@ export default function Layout() {
             to={to}
             end={end}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium ${isActive ? 'text-emerald-600' : 'text-zinc-500'}`
+              `flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium ${isActive ? 'text-emerald-700' : 'text-zinc-600'}`
             }
           >
             <Icon className="h-5 w-5" />
