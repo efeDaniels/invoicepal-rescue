@@ -7,32 +7,36 @@
     "bestPractices": 100,
     "seo": 100,
     "fcp_ms": 202,
-    "lcp_ms": 579,
+    "lcp_ms": 566,
     "tbt_ms": 0,
     "cls": 0,
-    "transfer_kb": 161,
-    "requests": 15,
+    "transfer_kb": 165,
+    "requests": 10,
     "finalUrl": "http://localhost:4373/",
     "failedA11y": [],
-    "failedBP": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
     "failedSEO": []
   },
   {
     "page": "dashboard",
     "form": "mobile",
-    "performance": 97,
+    "performance": 98,
     "accessibility": 100,
     "bestPractices": 100,
     "seo": 100,
     "fcp_ms": 752,
-    "lcp_ms": 2594,
+    "lcp_ms": 2412,
     "tbt_ms": 0,
     "cls": 0,
-    "transfer_kb": 161,
-    "requests": 15,
+    "transfer_kb": 165,
+    "requests": 10,
     "finalUrl": "http://localhost:4373/",
     "failedA11y": [],
-    "failedBP": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
     "failedSEO": []
   },
   {
@@ -43,70 +47,78 @@
     "bestPractices": 100,
     "seo": 100,
     "fcp_ms": 202,
-    "lcp_ms": 609,
+    "lcp_ms": 564,
     "tbt_ms": 0,
     "cls": 0,
-    "transfer_kb": 159,
-    "requests": 12,
+    "transfer_kb": 164,
+    "requests": 8,
     "finalUrl": "http://localhost:4373/invoices",
     "failedA11y": [],
-    "failedBP": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
     "failedSEO": []
   },
   {
     "page": "invoices",
-    "form": "mobile",
-    "performance": 97,
-    "accessibility": 100,
-    "bestPractices": 100,
-    "seo": 100,
-    "fcp_ms": 752,
-    "lcp_ms": 2569,
-    "tbt_ms": 0,
-    "cls": 0,
-    "transfer_kb": 159,
-    "requests": 12,
-    "finalUrl": "http://localhost:4373/invoices",
-    "failedA11y": [],
-    "failedBP": [],
-    "failedSEO": []
-  },
-  {
-    "page": "public-invoice",
-    "form": "desktop",
-    "performance": 100,
-    "accessibility": 100,
-    "bestPractices": 100,
-    "seo": 63,
-    "fcp_ms": 202,
-    "lcp_ms": 572,
-    "tbt_ms": 0,
-    "cls": 0.008,
-    "transfer_kb": 155,
-    "requests": 9,
-    "finalUrl": "http://localhost:4373/i/833f8ed9-6806-43fd-993e-29d6e21e249e",
-    "failedA11y": [],
-    "failedBP": [],
-    "failedSEO": [
-      "is-crawlable"
-    ]
-  },
-  {
-    "page": "public-invoice",
     "form": "mobile",
     "performance": 98,
     "accessibility": 100,
     "bestPractices": 100,
-    "seo": 63,
+    "seo": 100,
     "fcp_ms": 752,
-    "lcp_ms": 2426,
+    "lcp_ms": 2404,
     "tbt_ms": 0,
-    "cls": 0.015,
-    "transfer_kb": 155,
-    "requests": 9,
+    "cls": 0,
+    "transfer_kb": 164,
+    "requests": 8,
+    "finalUrl": "http://localhost:4373/invoices",
+    "failedA11y": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
+    "failedSEO": []
+  },
+  {
+    "page": "public-invoice",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "fcp_ms": 202,
+    "lcp_ms": 524,
+    "tbt_ms": 0,
+    "cls": 0.008,
+    "transfer_kb": 161,
+    "requests": 6,
     "finalUrl": "http://localhost:4373/i/833f8ed9-6806-43fd-993e-29d6e21e249e",
     "failedA11y": [],
-    "failedBP": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
+    "failedSEO": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "page": "public-invoice",
+    "form": "mobile",
+    "performance": 99,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "fcp_ms": 752,
+    "lcp_ms": 2254,
+    "tbt_ms": 0,
+    "cls": 0.015,
+    "transfer_kb": 161,
+    "requests": 6,
+    "finalUrl": "http://localhost:4373/i/833f8ed9-6806-43fd-993e-29d6e21e249e",
+    "failedA11y": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
     "failedSEO": [
       "is-crawlable"
     ]
@@ -119,32 +131,36 @@
     "bestPractices": 100,
     "seo": 100,
     "fcp_ms": 202,
-    "lcp_ms": 485,
+    "lcp_ms": 202,
     "tbt_ms": 0,
     "cls": 0,
-    "transfer_kb": 154,
-    "requests": 8,
+    "transfer_kb": 160,
+    "requests": 4,
     "finalUrl": "http://localhost:4373/login",
     "failedA11y": [],
-    "failedBP": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
     "failedSEO": []
   },
   {
     "page": "login",
     "form": "mobile",
-    "performance": 99,
+    "performance": 100,
     "accessibility": 100,
     "bestPractices": 100,
     "seo": 100,
     "fcp_ms": 752,
-    "lcp_ms": 1959,
+    "lcp_ms": 752,
     "tbt_ms": 0,
     "cls": 0,
-    "transfer_kb": 154,
-    "requests": 8,
+    "transfer_kb": 160,
+    "requests": 4,
     "finalUrl": "http://localhost:4373/login",
     "failedA11y": [],
-    "failedBP": [],
+    "failedBP": [
+      "valid-source-maps"
+    ],
     "failedSEO": []
   }
 ]

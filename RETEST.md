@@ -2,6 +2,9 @@
 
 **Date:** 28 December 2026 · **Compared:** `before-v1` (as generated) against `main` after Stage 3
 
+**Updated the same day:** the PERF-01 change was withdrawn after this re-test measured it as
+slower. The Speed and Bundle sections below were measured again on the app without it.
+
 Every finding in [AUDIT.md](AUDIT.md) was tested again, using the original audit scripts where
 they still apply. Everything ran against the production build and local Supabase. Nothing is
 hosted yet, so anything that needs the live site is marked "to confirm live".
@@ -26,9 +29,10 @@ Three things turned out differently from what Stage 3 reported. All three are re
    to the original. Evidence: [failed run](audit/retest/backup-drill-1-failed.out.txt),
    [run after the correction](audit/retest/backup-drill-2-after-fix.out.txt). The backup doc
    already said to repeat the drill after every database change; that was not done during Stage 3.
-2. **The speed fix made pages slower (PERF-01).** Splitting the code per screen cut about 2 kB of
-   download and added a second round of requests, so the largest paint got later on every page.
-   Measured with and without the change; see [Speed](#speed). Counted as not fixed.
+2. **The speed fix made pages slower (PERF-01), so it was withdrawn.** Splitting the code per
+   screen cut about 2 kB of download and added a second round of requests, so the largest paint
+   got later on every page. The change was reverted and the app measured again: the paint times
+   are back to the original. See [Speed](#speed). Counted as not fixed.
 3. **The planned fix for SEC-05 does not work.** The audit said switching email confirmation on
    would stop sign-up revealing whether an address has an account. Tested with it on and off:
    the answer differs both ways. Counted as not fixed.
@@ -78,7 +82,7 @@ Rate limiting is still not verified: 60 wrong passwords and 40 sign-ups were aga
 
 | Finding | Severity | Status | Evidence from the re-test | To confirm live |
 |---|---|---|---|---|
-| PERF-01 One 531 kB file | Low | **Not fixed** | Main file 531.1 kB → 500.1 kB, but pages paint later. See [Speed](#speed) | |
+| PERF-01 One 531 kB file | Low | **Not fixed** | The attempted fix made pages paint later and was withdrawn. The app ships one 542.6 kB file. See [Speed](#speed) | |
 | CODE-01 No types, no linter | Low | **Partly fixed** | `npm run lint` passes with no warnings and is a CI step. Still no type checking | |
 | CODE-02 Leftovers | Low | **Partly fixed** | The unused font name is gone. The repeated loading code was left on purpose | |
 | OPS-01 No automated tests | High | **Fixed** | 0 → 62 tests in 11 files, all passing; 16 of them attack one account from another. Earlier check: with protection switched off on one table, 4 tests fail | CI has not run on GitHub yet |
@@ -113,21 +117,24 @@ each other, not with a live site.
 
 | Page | Device | Performance | Accessibility | Best practices | SEO | Largest paint | Transfer | Requests |
 |---|---|---|---|---|---|---|---|---|
-| Login | Desktop | 100 → 100 | 91 → 100 | 100 → 100 | 91 → 100 | 0.20 s → 0.49 s | 156 → 154 kB | 4 → 8 |
-| Login | Mobile | 100 → 99 | 90 → 100 | 100 → 100 | 91 → 100 | 0.75 s → 1.96 s | 156 → 154 kB | 4 → 8 |
-| Dashboard | Desktop | 100 → 100 | 95 → 100 | 100 → 100 | 91 → 100 | 0.57 s → 0.58 s | 160 → 161 kB | 8 → 15 |
-| Dashboard | Mobile | 98 → 97 | 95 → 100 | 100 → 100 | 91 → 100 | 2.41 s → 2.59 s | 160 → 161 kB | 8 → 15 |
-| Invoice list | Desktop | 100 → 100 | 95 → 100 | 100 → 100 | 91 → 100 | 0.57 s → 0.61 s | 160 → 159 kB | 8 → 12 |
-| Invoice list | Mobile | 98 → 97 | 95 → 100 | 100 → 100 | 91 → 100 | 2.41 s → 2.57 s | 160 → 159 kB | 8 → 12 |
-| Public invoice | Desktop | 100 → 100 | 90 → 100 | 100 → 100 | 54 → 63 | 0.52 s → 0.57 s | 157 → 155 kB | 6 → 9 |
-| Public invoice | Mobile | 99 → 98 | 90 → 100 | 100 → 100 | 54 → 63 | 2.26 s → 2.43 s | 157 → 155 kB | 6 → 9 |
+| Login | Desktop | 100 → 100 | 91 → 100 | 100 → 100 | 91 → 100 | 0.20 s → 0.20 s | 156 → 160 kB | 4 → 4 |
+| Login | Mobile | 100 → 100 | 90 → 100 | 100 → 100 | 91 → 100 | 0.75 s → 0.75 s | 156 → 160 kB | 4 → 4 |
+| Dashboard | Desktop | 100 → 100 | 95 → 100 | 100 → 100 | 91 → 100 | 0.57 s → 0.57 s | 160 → 165 kB | 8 → 10 |
+| Dashboard | Mobile | 98 → 98 | 95 → 100 | 100 → 100 | 91 → 100 | 2.41 s → 2.41 s | 160 → 165 kB | 8 → 10 |
+| Invoice list | Desktop | 100 → 100 | 95 → 100 | 100 → 100 | 91 → 100 | 0.57 s → 0.56 s | 160 → 164 kB | 8 → 8 |
+| Invoice list | Mobile | 98 → 98 | 95 → 100 | 100 → 100 | 91 → 100 | 2.41 s → 2.40 s | 160 → 164 kB | 8 → 8 |
+| Public invoice | Desktop | 100 → 100 | 90 → 100 | 100 → 100 | 54 → 63 | 0.52 s → 0.52 s | 157 → 161 kB | 6 → 6 |
+| Public invoice | Mobile | 99 → 99 | 90 → 100 | 100 → 100 | 54 → 63 | 2.26 s → 2.25 s | 157 → 161 kB | 6 → 6 |
+
+Speed is unchanged: the repair made the app neither faster nor slower. Each page downloads 4 to
+5 kB more, which is the cost of all the fixes together.
 
 The public invoice's low SEO score is intended: the page tells search engines not to index it.
 
-**Why the largest paint got later.** The fixed app was measured a second time with only the
-PERF-01 change removed ([numbers](audit/retest/lighthouse-without-code-splitting.summary.json)):
+**The withdrawn speed fix.** The first re-test measured the app with PERF-01 (each screen's code
+loaded on demand) still in place ([reports](audit/retest/lighthouse-with-code-splitting/)):
 
-| Largest paint | Before | After (as committed) | After, without PERF-01 |
+| Largest paint | Before | With PERF-01 | After (PERF-01 withdrawn) |
 |---|---|---|---|
 | Login, mobile | 0.75 s | 1.96 s | 0.75 s |
 | Dashboard, mobile | 2.41 s | 2.59 s | 2.41 s |
@@ -135,8 +142,9 @@ PERF-01 change removed ([numbers](audit/retest/lighthouse-without-code-splitting
 | Public invoice, mobile | 2.26 s | 2.43 s | 2.25 s |
 | Transfer (login) | 156 kB | 154 kB | 160 kB |
 
-So the whole slowdown comes from PERF-01, and every other fix together costs 4 to 5 kB of download.
-Removing PERF-01 would put the paint times back to the original.
+The change saved about 2 kB and cost up to 1.2 s, so it was reverted in its own commit. Before
+reverting, a trial build without it gave the same result as the final run
+([numbers](audit/retest/lighthouse-without-code-splitting.summary.json)).
 
 ### Bundle
 
@@ -144,14 +152,14 @@ Build tool's own figures for both versions.
 
 | | Before | After |
 |---|---|---|
-| JavaScript files | 1 | 21 |
-| Largest JavaScript file | 531.1 kB (153.0 kB gzipped) | 500.1 kB (146.1 kB gzipped) |
-| All JavaScript | 531.1 kB (153.0 kB gzipped) | 549.0 kB (167.0 kB gzipped) |
+| JavaScript files | 1 | 1 |
+| JavaScript | 531.1 kB (153.0 kB gzipped) | 542.6 kB (156.2 kB gzipped) |
 | CSS | 28.9 kB (6.2 kB gzipped) | 31.4 kB (6.6 kB gzipped) |
 
-No single page downloads all 21 files. Once error tracking is switched on in production, the
-Sentry library adds one more file of 463 kB (153 kB gzipped), loaded after the page is shown.
-That cost is not in the Lighthouse numbers above, which were measured with it off.
+The app is 11.5 kB larger (3.2 kB gzipped) than it started, from the code the fixes added. Once
+error tracking is switched on in production, the Sentry library adds one more file of 463 kB
+(153 kB gzipped), loaded after the page is shown. That cost is not in the Lighthouse numbers
+above, which were measured with it off.
 
 Correction to the audit: its baseline table gave the gzipped JavaScript as 151.0 kB and the CSS
 as 29.2 kB. Rebuilding the `before-v1` tag gives 153.0 kB and 28.9 kB, the figures used here.

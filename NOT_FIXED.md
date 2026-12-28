@@ -16,7 +16,7 @@ partly done, or could not be confirmed yet. Finding numbers refer to [AUDIT.md](
 
 | Item | Why |
 |---|---|
-| PERF-01: one large JavaScript file | The change made (load each screen's code on demand) cut the main file from 531 kB to 500 kB but made every page paint later, by up to 1.2 s on the simulated phone login page, because the browser now makes a second round of requests. Measured in [RETEST.md](RETEST.md). Most of the file is React, the router and the Supabase client, which every screen needs |
+| PERF-01: one large JavaScript file | A fix was tried (load each screen's code on demand) and withdrawn. It cut the main file from 531 kB to 500 kB but made every page paint later, by up to 1.2 s on the simulated phone login page, because the browser made a second round of requests. With it removed the paint times match the original. Measured in [RETEST.md](RETEST.md). Most of the file is React, the router and the Supabase client, which every screen needs |
 | SEC-05: sign-up reveals whether an address has an account | The planned fix, switching email confirmation on, was tested and does not change the answer. A real fix needs sign-up to go through a server function that answers the same either way |
 | CODE-01: no TypeScript | Converting is a rewrite of every file. A linter was added instead |
 | CODE-02: each page repeats the same load-and-show-error code | Small, clear, and working. Merging it would touch every page for no user benefit |
